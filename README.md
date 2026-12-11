@@ -1,6 +1,6 @@
 # Novo site do Grupo ABR
 
-Site institucional estático desenvolvido em Astro. O servidor de produção recebe somente os arquivos de `dist/`; Node.js não é necessário na HostGator.
+Site institucional estático desenvolvido em Astro, com uma API PHP para vagas, candidaturas e intranet. Na HostGator, o site público e a API PHP ficam no mesmo domínio; Node.js não é necessário no servidor de produção. Node.js continua sendo necessário na máquina de desenvolvimento para gerar o site Astro.
 
 ## Desenvolvimento
 
@@ -29,7 +29,9 @@ npm run preview
 
 Abra o endereço `http://localhost:4321/` exibido no terminal. Durante o desenvolvimento, também é possível usar `npm run dev`.
 
-Envie **o conteúdo interno de `dist/`** para a raiz documental confirmada da hospedagem. Envie primeiro os assets e depois as páginas. Não apague arquivos antigos indiscriminadamente.
+Envie **o conteúdo interno de `dist/`** para a raiz documental confirmada da hospedagem (normalmente `public_html`). O build contém o `api.php` e o `.htaccess` da pasta `public/`. Configure banco, e-mail e armazenamento privado fora da pasta pública antes de ativar os formulários.
+
+Siga o roteiro completo em `docs/CONFIGURACAO-RH.md`. A origem local do projeto pode ser qualquer pasta, inclusive `H:\Meu Drive\25 -dev\...`; as rotas do site são relativas à raiz do domínio, não ao caminho do Windows.
 
 ## Atualização de conteúdo
 
@@ -42,20 +44,14 @@ Envie **o conteúdo interno de `dist/`** para a raiz documental confirmada da ho
 ## Publicação e restauração
 
 1. Confirme a raiz documental e faça download integral do site atual para uma pasta de backup datada.
-2. Gere e valide `dist/` localmente.
-3. Envie assets primeiro e HTML por último.
-4. Teste home, páginas internas, 404, URLs 410, WhatsApp, telefone e documentos.
-5. Para restaurar, reenvie o backup datado sem alterar DNS ou e-mail.
+2. Crie o banco MySQL e importe `database/schema.sql`.
+3. Configure `grupoabr-portal.php` fora de `public_html` e crie a pasta privada de currículos fora da raiz pública.
+4. Gere e valide `dist/` localmente e envie seu conteúdo para `public_html`.
+5. Teste home, páginas internas, URLs antigas, formulários, confirmação por e-mail, aprovação, permissões e download protegido de currículos.
+6. Para restaurar, reenvie o backup datado sem alterar DNS ou e-mail; preserve também o banco e os currículos conforme a política interna.
 
 Consulte `docs/AUDITORIA.md`, `docs/MIGRACAO.md` e `docs/PENDENCIAS.md` antes da publicação.
 
-## Prévia no Render
+## Hospedagem
 
-O arquivo `render.yaml` configura um **Render Static Site**, adequado ao build estático do Astro:
-
-- Build: `npm ci && npm run build`
-- Diretório publicado: `dist`
-- Deploy automático a cada commit na branch conectada
-- Previews automáticos para pull requests
-
-Não é necessário manter um Web Service Node em execução.
+A aplicação de produção usa hospedagem compartilhada com PHP 8.1+ e MySQL. Não publique a API de vagas em um Web Service Node. Uma prévia estática não executa PHP e, por isso, não valida vagas, candidaturas nem intranet.

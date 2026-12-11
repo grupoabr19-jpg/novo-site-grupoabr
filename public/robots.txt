@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /intranet/
 Sitemap: https://grupoabr.com.br/sitemap.xml

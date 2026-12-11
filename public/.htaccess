@@ -25,4 +25,4 @@ ExpiresByType text/css "access plus 1 year"
 ExpiresByType application/javascript "access plus 1 year"
 ExpiresByType image/svg+xml "access plus 1 year"
 </IfModule>
-<FilesMatch "(^\.|package(-lock)?\.json|astro\.config\.mjs|tsconfig\.json)$"><IfModule mod_authz_core.c>Require all denied</IfModule></FilesMatch>
+<FilesMatch "(^\.|package(-lock)?\.json|astro\.config\.mjs|tsconfig\.json|grupoabr-portal.*\.php|\.sql)$"><IfModule mod_authz_core.c>Require all denied</IfModule></FilesMatch>

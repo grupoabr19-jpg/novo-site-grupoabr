@@ -7,7 +7,10 @@
 - Confirmar catálogo e documentação MBP aplicáveis à linha de Telhas PIR.
 - Confirmar e-mail operacional, redes sociais e URLs específicas dos tours.
 - Confirmar endereço, CEP, telefone e demais dados próprios de Pinheiral.
-- Confirmar destino oficial de currículos e do programa Parceiraço.
+- Confirmar destino oficial do programa Parceiraço.
+- Configurar MySQL, PHP 8.1+, remetente de e-mail e pasta privada de currículos na HostGator.
+- Importar `database/schema.sql`, configurar `grupoabr-portal.php` fora de `public_html` e validar primeiro acesso do administrador.
+- Decidir e executar a exportação/migração de vagas, candidaturas e currículos já existentes no Google antes de desativar o armazenamento antigo.
 - Revisar juridicamente políticas e dados empresariais.
 - Validar indicadores, clientes, depoimentos e cases antes de publicação.
 - Fornecer IDs GA4/GTM e decisão de consentimento, se a medição for ativada.

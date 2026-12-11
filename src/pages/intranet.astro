@@ -1,0 +1,326 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Intranet" description="Acesso interno do Grupo ABR para gestão autorizada de oportunidades e cadastros." noindex>
+  <header class="page-hero"><div class="container"><span class="eyebrow">Acesso restrito</span><h1 class="display">Intranet Grupo ABR</h1><p class="lead">Entre com seu e-mail corporativo. O acesso exige confirmação do endereço; novos usuários aguardam aprovação do administrador.</p></div></header>
+  <section class="section"><div class="container intranet-wrap">
+    <p class="intranet-status" id="portal-message" role="status" aria-live="polite"></p>
+    <div class="intranet-auth" id="auth-panel">
+      <form class="intranet-card" id="login-form">
+        <h2>Entrar</h2>
+        <label for="login-email">E-mail @grupoabr.com.br</label><input id="login-email" name="email" type="email" autocomplete="username" required>
+        <label for="login-password">Senha</label><input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button" type="submit">Acessar intranet</button>
+        <p class="intranet-status" data-form-status></p>
+      </form>
+      <form class="intranet-card" id="register-form">
+        <h2>Solicitar acesso</h2>
+        <p>Qualquer colaborador com e-mail corporativo pode solicitar cadastro. Após confirmar o endereço, o acesso aguarda aprovação do administrador.</p>
+        <label for="register-name">Nome completo</label><input id="register-name" name="name" autocomplete="name" minlength="3" maxlength="120" required>
+        <label for="register-email">E-mail @grupoabr.com.br</label><input id="register-email" name="email" type="email" autocomplete="email" required>
+        <label for="register-password">Senha (mínimo 12 caracteres)</label><input id="register-password" name="password" type="password" minlength="12" autocomplete="new-password" required>
+        <button class="button" type="submit">Criar solicitação</button>
+        <p class="intranet-status" data-form-status></p>
+      </form>
+    </div>
+
+    <div id="dashboard" hidden>
+      <div class="intranet-heading"><div><span class="eyebrow">Área interna</span><h2 id="welcome"></h2></div><button class="button outline" id="logout-button" type="button">Sair</button></div>
+      <section class="intranet-section" id="vacancy-section" hidden>
+        <h2>Gestão de vagas</h2>
+        <form class="intranet-card vacancy-form" id="vacancy-form">
+          <input type="hidden" name="id">
+          <label for="job-title">Título da vaga</label><input id="job-title" name="title" maxlength="160" required>
+          <label for="job-area">Área</label><input id="job-area" name="area" maxlength="100">
+          <label for="job-location">Local</label><input id="job-location" name="location" maxlength="160" required>
+          <label for="job-type">Tipo de contratação</label><input id="job-type" name="type" maxlength="100">
+          <label for="job-summary">Resumo</label><textarea id="job-summary" name="summary" minlength="10" maxlength="1000" required></textarea>
+          <label for="job-requirements">Requisitos (um por linha)</label><textarea id="job-requirements" name="requirements"></textarea>
+          <label for="job-responsibilities">Responsabilidades (um por linha)</label><textarea id="job-responsibilities" name="responsibilities"></textarea>
+          <label for="job-benefits">Informações e benefícios (um por linha)</label><textarea id="job-benefits" name="benefits"></textarea>
+          <label for="job-status">Publicação</label><select id="job-status" name="status"><option value="draft">Rascunho</option><option value="published">Publicada</option><option value="closed">Encerrada</option></select>
+          <div class="intranet-actions"><button class="button" type="submit">Salvar vaga</button><button class="button outline" id="cancel-edit" type="button">Limpar formulário</button></div>
+          <p class="intranet-status" data-form-status></p>
+        </form>
+        <div id="vacancy-list" class="intranet-list"></div>
+      </section>
+
+      <section class="intranet-section" id="user-section" hidden>
+        <h2>Acessos e permissões</h2>
+        <p>Somente o administrador pode aprovar usuários e conceder ou retirar a permissão de gestão de vagas.</p>
+        <div id="user-list" class="intranet-list"></div>
+      </section>
+
+      <section class="intranet-section" id="application-section" hidden>
+        <h2>Candidaturas recebidas</h2>
+        <p>Currículos e dados de candidatos são visíveis somente ao administrador.</p>
+        <div id="application-list" class="intranet-list"></div>
+      </section>
+    </div>
+  </div></section>
+</Base>
+
+<style>
+  .intranet-wrap{max-width:980px}.intranet-status{min-height:1.4em;color:#526078}.intranet-status.error{color:#a32222}.intranet-status.success{color:#17643a}
+  .intranet-auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.intranet-card{display:grid;gap:.75rem;padding:1.5rem;border:1px solid #dce2eb;border-radius:14px;background:#fff;box-shadow:0 12px 35px #1427580d}
+  .intranet-card h2,.intranet-section h2{margin:0 0 .4rem}.intranet-card label{font-weight:650}.intranet-card input,.intranet-card textarea,.intranet-card select{width:100%;padding:.75rem;border:1px solid #b9c3d1;border-radius:7px;font:inherit}.intranet-card textarea{min-height:100px;resize:vertical}
+  .intranet-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem}.intranet-heading h2{margin:.25rem 0}.intranet-section{margin:2rem 0}.vacancy-form{max-width:760px}.intranet-actions{display:flex;flex-wrap:wrap;gap:.75rem}.intranet-list{display:grid;gap:.85rem;margin-top:1rem}
+  .intranet-item{padding:1rem 1.2rem;border:1px solid #dce2eb;border-radius:10px;background:#fff}.intranet-item h3{margin:.1rem 0 .45rem}.intranet-item p{margin:.35rem 0}.intranet-item-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:.75rem}.intranet-item-actions label{display:flex;align-items:center;gap:.4rem}.intranet-item-actions button{cursor:pointer}
+  @media(max-width:700px){.intranet-auth{grid-template-columns:1fr}.intranet-heading{align-items:flex-start}}
+</style>
+
+<script>
+  const endpoint = '/api.php';
+  const message = document.querySelector('#portal-message');
+  const authPanel = document.querySelector('#auth-panel');
+  const dashboard = document.querySelector('#dashboard');
+  const vacancySection = document.querySelector('#vacancy-section');
+  const userSection = document.querySelector('#user-section');
+  const applicationSection = document.querySelector('#application-section');
+  let csrf = '';
+  let currentUser = null;
+
+  function setStatus(element, text, kind = '') {
+    element.textContent = text;
+    element.className = `intranet-status ${kind}`;
+  }
+
+  async function request(action, options = {}) {
+    const headers = { Accept: 'application/json', ...(options.headers || {}) };
+    if (options.body && !(options.body instanceof FormData)) {
+      headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(options.body);
+    }
+    if (options.method === 'POST' && csrf) headers['X-CSRF-Token'] = csrf;
+    const response = await fetch(`${endpoint}?action=${encodeURIComponent(action)}`, { credentials: 'same-origin', ...options, headers });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || 'Não foi possível concluir a solicitação.');
+    if (result.csrf) csrf = result.csrf;
+    return result;
+  }
+
+  function makeButton(text, handler, className = 'button outline') {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = className;
+    button.textContent = text;
+    button.addEventListener('click', handler);
+    return button;
+  }
+
+  async function loadVacancies() {
+    const list = document.querySelector('#vacancy-list');
+    list.replaceChildren();
+    try {
+      const { jobs } = await request('vacancies');
+      if (!jobs.length) {
+        list.textContent = 'Nenhuma vaga cadastrada.';
+        return;
+      }
+      jobs.forEach(job => {
+        const card = document.createElement('article');
+        card.className = 'intranet-item';
+        const title = document.createElement('h3');
+        title.textContent = job.title;
+        const description = document.createElement('p');
+        description.textContent = `${job.location} · ${job.status}`;
+        card.append(title, description);
+        const actions = document.createElement('div');
+        actions.className = 'intranet-item-actions';
+        actions.append(makeButton('Editar', () => {
+          const form = document.querySelector('#vacancy-form');
+          form.elements.id.value = job.id;
+          form.elements.title.value = job.title;
+          form.elements.area.value = job.area;
+          form.elements.location.value = job.location;
+          form.elements.type.value = job.type;
+          form.elements.summary.value = job.summary;
+          form.elements.requirements.value = job.requirements.join('\n');
+          form.elements.responsibilities.value = job.responsibilities.join('\n');
+          form.elements.benefits.value = job.benefits.join('\n');
+          form.elements.status.value = job.status;
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
+        if (job.status !== 'closed') {
+          actions.append(makeButton('Retirar / encerrar', async () => {
+            if (!confirm(`Retirar a vaga "${job.title}" da publicação?`)) return;
+            try {
+              const payload = { ...job, status: 'closed' };
+              await request('save-vacancy', { method: 'POST', body: payload });
+              await loadVacancies();
+            } catch (error) {
+              setStatus(message, error.message, 'error');
+            }
+          }));
+        }
+        card.append(actions);
+        list.append(card);
+      });
+    } catch (error) {
+      setStatus(message, error.message, 'error');
+    }
+  }
+
+  async function loadUsers() {
+    const list = document.querySelector('#user-list');
+    list.replaceChildren();
+    try {
+      const { users } = await request('users');
+      if (!users.length) {
+        list.textContent = 'Nenhum cadastro para revisar.';
+        return;
+      }
+      users.forEach(user => {
+        const card = document.createElement('article');
+        card.className = 'intranet-item';
+        const title = document.createElement('h3');
+        title.textContent = user.name;
+        const details = document.createElement('p');
+        details.textContent = `${user.email} · ${user.status}`;
+        card.append(title, details);
+        const actions = document.createElement('div');
+        actions.className = 'intranet-item-actions';
+        const managerLabel = document.createElement('label');
+        const manager = document.createElement('input');
+        manager.type = 'checkbox';
+        manager.checked = Boolean(Number(user.can_manage_jobs));
+        manager.disabled = user.status === 'pending_email';
+        managerLabel.append(manager, document.createTextNode('Pode gerir vagas'));
+        const approved = makeButton(user.status === 'approved' ? 'Salvar permissões' : 'Aprovar acesso', async () => {
+          try {
+            await request('approve-user', { method: 'POST', body: { id: user.id, status: 'approved', can_manage_jobs: manager.checked } });
+            await loadUsers();
+          } catch (error) {
+            setStatus(message, error.message, 'error');
+          }
+        });
+        approved.disabled = user.status === 'pending_email';
+        actions.append(managerLabel, approved);
+        if (user.status !== 'rejected') {
+          actions.append(makeButton('Rejeitar acesso', async () => {
+            try {
+              await request('approve-user', { method: 'POST', body: { id: user.id, status: 'rejected' } });
+              await loadUsers();
+            } catch (error) {
+              setStatus(message, error.message, 'error');
+            }
+          }));
+        }
+        card.append(actions);
+        list.append(card);
+      });
+    } catch (error) {
+      setStatus(message, error.message, 'error');
+    }
+  }
+
+  async function loadApplications() {
+    const list = document.querySelector('#application-list');
+    list.replaceChildren();
+    try {
+      const { applications } = await request('applications');
+      if (!applications.length) {
+        list.textContent = 'Nenhuma candidatura recebida.';
+        return;
+      }
+      applications.forEach(application => {
+        const card = document.createElement('article');
+        card.className = 'intranet-item';
+        const title = document.createElement('h3');
+        title.textContent = `${application.name} — ${application.vacancy_title}`;
+        const details = document.createElement('p');
+        details.textContent = `${application.protocol} · ${application.phone} · ${application.email || 'Sem e-mail'} · ${application.city || 'Cidade não informada'}`;
+        const received = document.createElement('p');
+        received.textContent = new Date(`${application.received_at.replace(' ', 'T')}Z`).toLocaleString('pt-BR');
+        const download = document.createElement('a');
+        download.className = 'button outline';
+        download.href = `${endpoint}?action=resume&id=${encodeURIComponent(application.id)}`;
+        download.textContent = 'Baixar currículo';
+        card.append(title, details, received, download);
+        list.append(card);
+      });
+    } catch (error) {
+      setStatus(message, error.message, 'error');
+    }
+  }
+
+  async function showDashboard(user) {
+    currentUser = user;
+    authPanel.hidden = true;
+    dashboard.hidden = false;
+    document.querySelector('#welcome').textContent = `Olá, ${user.name}`;
+    document.querySelector('#vacancy-section').hidden = !user.is_admin && !user.can_manage_jobs;
+    document.querySelector('#user-section').hidden = !user.is_admin;
+    document.querySelector('#application-section').hidden = !user.is_admin;
+    if (user.is_admin || user.can_manage_jobs) await loadVacancies();
+    if (user.is_admin) {
+      await Promise.all([loadUsers(), loadApplications()]);
+    }
+  }
+
+  document.querySelector('#login-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const status = form.querySelector('[data-form-status]');
+    try {
+      if (!csrf) await request('session');
+      const result = await request('login', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
+      await showDashboard(result.user);
+      csrf = result.csrf || csrf;
+    } catch (error) {
+      setStatus(status, error.message, 'error');
+    }
+  });
+
+  document.querySelector('#register-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const status = form.querySelector('[data-form-status]');
+    try {
+      if (!csrf) await request('session');
+      const result = await request('register', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
+      form.reset();
+      setStatus(status, result.message, 'success');
+    } catch (error) {
+      setStatus(status, error.message, 'error');
+    }
+  });
+
+  document.querySelector('#logout-button').addEventListener('click', async () => {
+    try {
+      await request('logout', { method: 'POST', body: {} });
+      location.reload();
+    } catch (error) {
+      setStatus(message, error.message, 'error');
+    }
+  });
+
+  document.querySelector('#vacancy-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const status = form.querySelector('[data-form-status]');
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      await request('save-vacancy', { method: 'POST', body: data });
+      form.reset();
+      setStatus(status, 'Vaga salva.', 'success');
+      await loadVacancies();
+    } catch (error) {
+      setStatus(status, error.message, 'error');
+    }
+  });
+
+  document.querySelector('#cancel-edit').addEventListener('click', () => {
+    document.querySelector('#vacancy-form').reset();
+  });
+
+  const verification = new URLSearchParams(location.search).get('verified');
+  if (verification === 'admin') setStatus(message, 'E-mail confirmado. Sua conta de administrador está ativa; entre para revisar os acessos.', 'success');
+  else if (verification === 'pending') setStatus(message, 'E-mail confirmado. Seu cadastro aguarda aprovação do administrador.', 'success');
+  else if (verification === 'invalid') setStatus(message, 'O link de confirmação é inválido ou expirou. Solicite um novo cadastro.', 'error');
+
+  request('session').then(result => {
+    csrf = result.csrf || '';
+    if (result.user) return showDashboard(result.user);
+  }).catch(error => setStatus(message, error.message, 'error'));
+</script>

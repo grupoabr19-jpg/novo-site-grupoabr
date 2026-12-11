@@ -1,41 +1,52 @@
-# Configuração do canal Trabalhe Conosco
+# Portal de vagas e intranet na HostGator
 
-O site usa dois recursos do Google:
+O site público é estático e a API do portal é PHP, no mesmo domínio. Vagas, contas e candidaturas ficam em MySQL; os currículos ficam em uma pasta privada, fora de `public_html`. A hospedagem de produção não precisa executar Node.js.
 
-- a planilha **Vagas Grupo ABR** para publicar vagas e registrar candidaturas;
-- a pasta **24 - rh** para armazenar os currículos renomeados.
+## Requisitos
 
-## Publicar ou encerrar vagas
+- PHP 8.1 ou superior, com PDO MySQL (`pdo_mysql`), `mbstring` e `fileinfo`;
+- banco MySQL/MariaDB com suporte a InnoDB;
+- envio de e-mail PHP habilitado para confirmação dos endereços corporativos;
+- HTTPS ativo no domínio;
+- pasta gravável fora da raiz pública para os currículos.
 
-1. Abra a planilha `Vagas Grupo ABR`.
-2. Na aba `Vagas`, crie uma linha por oportunidade.
-3. Preencha pelo menos `id`, `titulo`, `local`, `resumo` e `status`.
-4. Use `status = ativa` para publicar, `rascunho` para preparar e `encerrada` para remover do site.
-5. Separe itens de requisitos, responsabilidades e benefícios com `|`.
+## Preparar a hospedagem
 
-A aba `Instruções` contém o resumo de preenchimento. A aba `Candidaturas` recebe automaticamente os dados e o link de cada currículo.
+1. No cPanel, crie banco e usuário MySQL e conceda ao usuário todos os privilégios sobre esse banco.
+2. Importe `database/schema.sql` pelo phpMyAdmin.
+3. Copie `grupoabr-portal.example.php` para um arquivo chamado `grupoabr-portal.php` **um nível acima de `public_html`**. Preencha credenciais do banco, URL do site, e-mail remetente e gere um `app_key` aleatório com pelo menos 32 caracteres. Nunca publique nem versione o arquivo com credenciais.
+   Use como `mail_from` um endereço remetente válido do domínio, configurado para envio na HostGator.
+4. Crie, também fora de `public_html`, a pasta `private-curriculos` e garanta que o usuário PHP da hospedagem possa gravar nela. O caminho padrão configurado no exemplo corresponde a essa localização.
+5. No cPanel, selecione PHP 8.1+ e confirme as extensões `pdo_mysql`, `mbstring` e `fileinfo`.
+   Configure também `upload_max_filesize` para pelo menos `6M` e `post_max_size` para pelo menos `8M`, para que o limite de currículo de 5 MB funcione.
+6. Gere o build e envie o conteúdo de `dist/` para `public_html`. Não envie o arquivo de configuração nem currículos para a pasta pública.
+7. Confirme HTTPS e que `https://grupoabr.com.br/api.php?action=csrf` responde JSON.
 
-## Ativar a integração segura
+## Primeiro acesso e permissões
 
-1. No Google Cloud, habilite as APIs Google Drive e Google Sheets.
-2. Crie uma conta de serviço e uma chave JSON.
-3. No Google Drive, altere a pasta `24 - rh` de **qualquer pessoa com o link** para **restrito**.
-4. Compartilhe a pasta `24 - rh` e a planilha `Vagas Grupo ABR` como **Editor** com o e-mail `client_email` da conta de serviço.
-5. No serviço `grupo-abr-careers-api` do Render, adicione o conteúdo integral do JSON na variável secreta `GOOGLE_SERVICE_ACCOUNT_JSON` e faça um novo deploy.
+1. Acesse `/intranet/` e cadastre o e-mail administrador configurado em `admin_email`.
+2. Confirme o endereço pelo link enviado. O cadastro desse e-mail exato é ativado como administrador após a confirmação.
+3. Outros endereços `@grupoabr.com.br` também precisam confirmar o e-mail e, depois, aguardam a aprovação do administrador.
+4. Na intranet, o administrador pode aprovar/rejeitar contas e conceder ou retirar a permissão de gestão de vagas.
+5. Contas aprovadas sem essa permissão não podem criar, editar, publicar ou encerrar vagas. Os dados e currículos de candidatos são visíveis somente ao administrador.
 
-Nunca salve a chave JSON no repositório, em arquivos `.env` versionados ou em mensagens públicas. A API recusa uploads enquanto detectar que a pasta está pública por link.
+As senhas são armazenadas com `password_hash` do PHP e verificadas com `password_verify`; não são guardadas em texto nem criptografadas de forma reversível. Sessões usam cookie `HttpOnly`, `SameSite=Strict`, proteção CSRF e HTTPS.
 
-## Comportamento do envio
+## Vagas e candidaturas
 
-- formatos aceitos: PDF, DOC, DOCX, TXT, JPG, PNG e WEBP;
-- limite: 5 MB;
-- nome gerado: data/hora, candidato, vaga e quatro últimos dígitos do telefone;
-- cada envio recebe um protocolo;
-- a candidatura só é confirmada depois que arquivo e linha da planilha forem gravados;
-- há validação de assinatura do arquivo, campo antispam e limite de tentativas por IP.
+- Visitantes consultam somente vagas publicadas e podem se candidatar a uma vaga ou ao banco de talentos.
+- Usuários autorizados gerem rascunhos, publicação e encerramento na intranet.
+- Encerrar uma vaga a retira do site sem apagar o histórico de candidaturas.
+- O formulário aceita PDF, DOC, DOCX, TXT, JPG, JPEG, PNG e WEBP até 5 MB.
+- O sistema valida extensão e tipo MIME, limita tentativas e gera protocolo de candidatura.
+- Dados de candidatos ficam no banco; currículos recebem nomes aleatórios e não têm URL pública.
+- A área de candidaturas e o download de currículos exigem sessão de administrador.
 
-Referências oficiais:
+## Operação e cuidados
 
-- https://developers.google.com/workspace/guides/create-credentials
-- https://developers.google.com/workspace/guides/enable-apis
-- https://docs.cloud.google.com/iam/docs/keys-create-delete
+- `database/schema.sql` cria tabelas vazias; não importa automaticamente vagas, candidaturas ou currículos que estejam nas planilhas/pastas Google atuais. Exporte e migre o que precisar ser preservado antes de desativar esses recursos.
+- Faça backup do banco e da pasta privada de currículos com controle de acesso.
+- Nunca coloque `grupoabr-portal.php` ou `private-curriculos` dentro de `public_html`.
+- A página `/intranet/` não é indexada, mas isso não substitui autenticação e autorização na API.
+- Uma prévia hospedada apenas como site estático não executa PHP; a intranet e os formulários só funcionam no ambiente PHP configurado.
+- Revise retenção e exclusão de candidaturas conforme as regras internas e a política de privacidade.
