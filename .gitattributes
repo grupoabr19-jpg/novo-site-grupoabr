@@ -1,0 +1,19 @@
+# Binarios versionados diretamente (sem Git LFS).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.svg binary
+*.pdf binary
+*.gif binary
+
+# Texto: normalizar para LF no repositorio.
+*.astro text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf

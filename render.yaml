@@ -1,0 +1,70 @@
+# Render Blueprint — site estatico Grupo ABR (preview/staging via GitHub)
+# ATENCAO: o Render nao executa PHP nem .htaccess. A intranet, as vagas e as
+# candidaturas (public/api.php) so funcionam no ambiente PHP/MySQL (HostGator).
+# Este servico serve apenas o site estatico gerado em dist/ para revisao.
+services:
+  - type: web
+    name: grupo-abr-site
+    runtime: static
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Evita instalacao automatica duplicada: quem instala e o buildCommand (npm ci).
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    routes:
+      # Redirects 301 das URLs antigas (equivalente ao public/.htaccess).
+      # Destinos conferidos contra as rotas atuais de src/pages/produtos/[slug].astro.
+      - type: redirect
+        source: /orcamento
+        destination: /contato/      - type: redirect
+        source: /orcamento/
+        destination: /contato/      - type: redirect
+        source: /telhas
+        destination: /produtos/telhas/      - type: redirect
+        source: /telhas/
+        destination: /produtos/telhas/      - type: redirect
+        source: /telha-termoacustica
+        destination: /produtos/telhas-sanduiche-eps/      - type: redirect
+        source: /telha-termoacustica/
+        destination: /produtos/telhas-sanduiche-eps/      - type: redirect
+        source: /bobina-slitada
+        destination: /produtos/bobina-slitada/      - type: redirect
+        source: /bobina-slitada/
+        destination: /produtos/bobina-slitada/      - type: redirect
+        source: /bobininha-slitada
+        destination: /produtos/bobininha-slitada/      - type: redirect
+        source: /bobininha-slitada/
+        destination: /produtos/bobininha-slitada/      - type: redirect
+        source: /chapas-de-aco
+        destination: /produtos/chapas-de-aco/      - type: redirect
+        source: /chapas-de-aco/
+        destination: /produtos/chapas-de-aco/      - type: redirect
+        source: /vergalhao
+        destination: /produtos/vergalhao/      - type: redirect
+        source: /vergalhao/
+        destination: /produtos/vergalhao/      - type: redirect
+        source: /tubos-e-metalons
+        destination: /produtos/tubos-e-metalons/      - type: redirect
+        source: /tubos-e-metalons/
+        destination: /produtos/tubos-e-metalons/      - type: redirect
+        source: /perfil-estrutural
+        destination: /produtos/perfil-estrutural/      - type: redirect
+        source: /perfil-estrutural/
+        destination: /produtos/perfil-estrutural/      # Pagina 404 customizada para qualquer rota nao encontrada.
+      - type: rewrite
+        source: /*
+        destination: /404.html
+    headers:
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=2592000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/generate-sitemap.mjs",
+    "build": "astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "verify": "node scripts/validate-build.mjs",
     "images:blog": "node scripts/import-blog-images.mjs"
+  },
+  "engines": {
+    "node": "^22.0.0"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

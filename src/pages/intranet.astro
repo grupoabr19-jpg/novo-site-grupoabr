@@ -70,36 +70,102 @@ import Base from '../layouts/Base.astro';
 </style>
 
 <script>
-  const endpoint = '/api.php';
-  const message = document.querySelector('#portal-message');
-  const authPanel = document.querySelector('#auth-panel');
-  const dashboard = document.querySelector('#dashboard');
-  const vacancySection = document.querySelector('#vacancy-section');
-  const userSection = document.querySelector('#user-section');
-  const applicationSection = document.querySelector('#application-section');
-  let csrf = '';
-  let currentUser = null;
+  interface Job {
+    id: string;
+    title: string;
+    area: string;
+    location: string;
+    type: string;
+    summary: string;
+    requirements: string[];
+    responsibilities: string[];
+    benefits: string[];
+    status: string;
+  }
 
-  function setStatus(element, text, kind = '') {
+  interface User {
+    id: string;
+    name: string;
+    email: string;
+    status: string;
+    can_manage_jobs: boolean | number | string;
+    is_admin: boolean;
+  }
+
+  interface Application {
+    id: string;
+    name: string;
+    vacancy_title: string;
+    protocol: string;
+    phone: string;
+    email?: string;
+    city?: string;
+    received_at: string;
+  }
+
+  interface ApiPayload {
+    csrf?: string;
+    error?: string;
+    message?: string;
+    jobs?: Job[];
+    users?: User[];
+    applications?: Application[];
+    user?: User;
+  }
+
+  interface RequestOptions {
+    method?: string;
+    headers?: Record<string, string>;
+    body?: BodyInit | Record<string, unknown>;
+    credentials?: RequestCredentials;
+  }
+
+  function getElement<T extends Element>(selector: string, root: ParentNode = document): T {
+    const element = root.querySelector<T>(selector);
+    if (!element) throw new Error(`Elemento não encontrado: ${selector}`);
+    return element;
+  }
+
+  function getFormControl(form: HTMLFormElement, name: string): HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement {
+    const control = form.elements.namedItem(name);
+    if (!(control instanceof HTMLInputElement) && !(control instanceof HTMLTextAreaElement) && !(control instanceof HTMLSelectElement)) {
+      throw new Error(`Campo não encontrado: ${name}`);
+    }
+    return control;
+  }
+
+  const endpoint = '/api.php';
+  const message = getElement<HTMLElement>('#portal-message');
+  const authPanel = getElement<HTMLElement>('#auth-panel');
+  const dashboard = getElement<HTMLElement>('#dashboard');
+  let csrf = '';
+
+  function setStatus(element: HTMLElement, text: string, kind = '') {
     element.textContent = text;
     element.className = `intranet-status ${kind}`;
   }
 
-  async function request(action, options = {}) {
-    const headers = { Accept: 'application/json', ...(options.headers || {}) };
-    if (options.body && !(options.body instanceof FormData)) {
+  async function request(action: string, options: RequestOptions = {}): Promise<ApiPayload> {
+    const headers: Record<string, string> = { Accept: 'application/json', ...(options.headers || {}) };
+    let body = options.body;
+    if (body && !(body instanceof FormData)) {
       headers['Content-Type'] = 'application/json';
-      options.body = JSON.stringify(options.body);
+      body = JSON.stringify(body);
     }
     if (options.method === 'POST' && csrf) headers['X-CSRF-Token'] = csrf;
-    const response = await fetch(`${endpoint}?action=${encodeURIComponent(action)}`, { credentials: 'same-origin', ...options, headers });
-    const result = await response.json().catch(() => ({}));
+    const response = await fetch(`${endpoint}?action=${encodeURIComponent(action)}`, {
+      credentials: 'same-origin',
+      method: options.method,
+      body,
+      headers,
+    });
+    const result = await response.json().catch(() => ({})) as ApiPayload;
     if (!response.ok) throw new Error(result.error || 'Não foi possível concluir a solicitação.');
     if (result.csrf) csrf = result.csrf;
     return result;
   }
 
-  function makeButton(text, handler, className = 'button outline') {
+  function makeButton(text: string, handler: (event: MouseEvent) => void | Promise<void>, className = 'button outline'): HTMLButtonElement {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = className;
@@ -109,10 +175,10 @@ import Base from '../layouts/Base.astro';
   }
 
   async function loadVacancies() {
-    const list = document.querySelector('#vacancy-list');
+    const list = getElement<HTMLDivElement>('#vacancy-list');
     list.replaceChildren();
     try {
-      const { jobs } = await request('vacancies');
+      const jobs = (await request('vacancies')).jobs ?? [];
       if (!jobs.length) {
         list.textContent = 'Nenhuma vaga cadastrada.';
         return;
@@ -128,17 +194,17 @@ import Base from '../layouts/Base.astro';
         const actions = document.createElement('div');
         actions.className = 'intranet-item-actions';
         actions.append(makeButton('Editar', () => {
-          const form = document.querySelector('#vacancy-form');
-          form.elements.id.value = job.id;
-          form.elements.title.value = job.title;
-          form.elements.area.value = job.area;
-          form.elements.location.value = job.location;
-          form.elements.type.value = job.type;
-          form.elements.summary.value = job.summary;
-          form.elements.requirements.value = job.requirements.join('\n');
-          form.elements.responsibilities.value = job.responsibilities.join('\n');
-          form.elements.benefits.value = job.benefits.join('\n');
-          form.elements.status.value = job.status;
+          const form = getElement<HTMLFormElement>('#vacancy-form');
+          getFormControl(form, 'id').value = job.id;
+          getFormControl(form, 'title').value = job.title;
+          getFormControl(form, 'area').value = job.area;
+          getFormControl(form, 'location').value = job.location;
+          getFormControl(form, 'type').value = job.type;
+          getFormControl(form, 'summary').value = job.summary;
+          getFormControl(form, 'requirements').value = job.requirements.join('\n');
+          getFormControl(form, 'responsibilities').value = job.responsibilities.join('\n');
+          getFormControl(form, 'benefits').value = job.benefits.join('\n');
+          getFormControl(form, 'status').value = job.status;
           form.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }));
         if (job.status !== 'closed') {
@@ -149,7 +215,7 @@ import Base from '../layouts/Base.astro';
               await request('save-vacancy', { method: 'POST', body: payload });
               await loadVacancies();
             } catch (error) {
-              setStatus(message, error.message, 'error');
+              setStatus(message, error instanceof Error ? error.message : 'Não foi possível encerrar a vaga.', 'error');
             }
           }));
         }
@@ -157,15 +223,15 @@ import Base from '../layouts/Base.astro';
         list.append(card);
       });
     } catch (error) {
-      setStatus(message, error.message, 'error');
+      setStatus(message, error instanceof Error ? error.message : 'Não foi possível carregar as vagas.', 'error');
     }
   }
 
   async function loadUsers() {
-    const list = document.querySelector('#user-list');
+    const list = getElement<HTMLDivElement>('#user-list');
     list.replaceChildren();
     try {
-      const { users } = await request('users');
+      const users = (await request('users')).users ?? [];
       if (!users.length) {
         list.textContent = 'Nenhum cadastro para revisar.';
         return;
@@ -191,7 +257,7 @@ import Base from '../layouts/Base.astro';
             await request('approve-user', { method: 'POST', body: { id: user.id, status: 'approved', can_manage_jobs: manager.checked } });
             await loadUsers();
           } catch (error) {
-            setStatus(message, error.message, 'error');
+            setStatus(message, error instanceof Error ? error.message : 'Não foi possível aprovar o usuário.', 'error');
           }
         });
         approved.disabled = user.status === 'pending_email';
@@ -202,7 +268,7 @@ import Base from '../layouts/Base.astro';
               await request('approve-user', { method: 'POST', body: { id: user.id, status: 'rejected' } });
               await loadUsers();
             } catch (error) {
-              setStatus(message, error.message, 'error');
+              setStatus(message, error instanceof Error ? error.message : 'Não foi possível rejeitar o usuário.', 'error');
             }
           }));
         }
@@ -210,15 +276,15 @@ import Base from '../layouts/Base.astro';
         list.append(card);
       });
     } catch (error) {
-      setStatus(message, error.message, 'error');
+      setStatus(message, error instanceof Error ? error.message : 'Não foi possível carregar os usuários.', 'error');
     }
   }
 
   async function loadApplications() {
-    const list = document.querySelector('#application-list');
+    const list = getElement<HTMLDivElement>('#application-list');
     list.replaceChildren();
     try {
-      const { applications } = await request('applications');
+      const applications = (await request('applications')).applications ?? [];
       if (!applications.length) {
         list.textContent = 'Nenhuma candidatura recebida.';
         return;
@@ -240,65 +306,68 @@ import Base from '../layouts/Base.astro';
         list.append(card);
       });
     } catch (error) {
-      setStatus(message, error.message, 'error');
+      setStatus(message, error instanceof Error ? error.message : 'Não foi possível carregar as candidaturas.', 'error');
     }
   }
 
-  async function showDashboard(user) {
-    currentUser = user;
+  async function showDashboard(user: User) {
     authPanel.hidden = true;
     dashboard.hidden = false;
-    document.querySelector('#welcome').textContent = `Olá, ${user.name}`;
-    document.querySelector('#vacancy-section').hidden = !user.is_admin && !user.can_manage_jobs;
-    document.querySelector('#user-section').hidden = !user.is_admin;
-    document.querySelector('#application-section').hidden = !user.is_admin;
+    getElement<HTMLElement>('#welcome').textContent = `Olá, ${user.name}`;
+    getElement<HTMLElement>('#vacancy-section').hidden = !user.is_admin && !user.can_manage_jobs;
+    getElement<HTMLElement>('#user-section').hidden = !user.is_admin;
+    getElement<HTMLElement>('#application-section').hidden = !user.is_admin;
     if (user.is_admin || user.can_manage_jobs) await loadVacancies();
     if (user.is_admin) {
       await Promise.all([loadUsers(), loadApplications()]);
     }
   }
 
-  document.querySelector('#login-form').addEventListener('submit', async event => {
+  getElement<HTMLFormElement>('#login-form').addEventListener('submit', async event => {
     event.preventDefault();
+    if (!(event.currentTarget instanceof HTMLFormElement)) return;
     const form = event.currentTarget;
-    const status = form.querySelector('[data-form-status]');
+    const status = getElement<HTMLElement>('[data-form-status]', form);
     try {
       if (!csrf) await request('session');
       const result = await request('login', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
+      if (!result.user) throw new Error('Resposta de autenticação inválida.');
       await showDashboard(result.user);
       csrf = result.csrf || csrf;
     } catch (error) {
-      setStatus(status, error.message, 'error');
+      setStatus(status, error instanceof Error ? error.message : 'Não foi possível entrar.', 'error');
     }
   });
 
-  document.querySelector('#register-form').addEventListener('submit', async event => {
+  getElement<HTMLFormElement>('#register-form').addEventListener('submit', async event => {
     event.preventDefault();
+    if (!(event.currentTarget instanceof HTMLFormElement)) return;
     const form = event.currentTarget;
-    const status = form.querySelector('[data-form-status]');
+    const status = getElement<HTMLElement>('[data-form-status]', form);
     try {
       if (!csrf) await request('session');
       const result = await request('register', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
       form.reset();
-      setStatus(status, result.message, 'success');
+      setStatus(status, result.message || 'Cadastro solicitado.', 'success');
     } catch (error) {
-      setStatus(status, error.message, 'error');
+      setStatus(status, error instanceof Error ? error.message : 'Não foi possível solicitar acesso.', 'error');
     }
   });
 
-  document.querySelector('#logout-button').addEventListener('click', async () => {
+  getElement<HTMLButtonElement>('#logout-button').addEventListener('click', async () => {
     try {
       await request('logout', { method: 'POST', body: {} });
       location.reload();
     } catch (error) {
-      setStatus(message, error.message, 'error');
+      setStatus(message, error instanceof Error ? error.message : 'Não foi possível sair.', 'error');
     }
   });
 
-  document.querySelector('#vacancy-form').addEventListener('submit', async event => {
+  getElement<HTMLFormElement>('#vacancy-form').addEventListener('submit', async event => {
     event.preventDefault();
+    if (!(event.currentTarget instanceof HTMLFormElement)) return;
     const form = event.currentTarget;
-    const status = form.querySelector('[data-form-status]');
+    const status = getElement<HTMLElement>('[data-form-status]', form);
     const data = Object.fromEntries(new FormData(form));
     try {
       await request('save-vacancy', { method: 'POST', body: data });
@@ -306,12 +375,12 @@ import Base from '../layouts/Base.astro';
       setStatus(status, 'Vaga salva.', 'success');
       await loadVacancies();
     } catch (error) {
-      setStatus(status, error.message, 'error');
+      setStatus(status, error instanceof Error ? error.message : 'Não foi possível salvar a vaga.', 'error');
     }
   });
 
-  document.querySelector('#cancel-edit').addEventListener('click', () => {
-    document.querySelector('#vacancy-form').reset();
+  getElement<HTMLButtonElement>('#cancel-edit').addEventListener('click', () => {
+    getElement<HTMLFormElement>('#vacancy-form').reset();
   });
 
   const verification = new URLSearchParams(location.search).get('verified');
@@ -322,5 +391,5 @@ import Base from '../layouts/Base.astro';
   request('session').then(result => {
     csrf = result.csrf || '';
     if (result.user) return showDashboard(result.user);
-  }).catch(error => setStatus(message, error.message, 'error'));
+  }).catch(error => setStatus(message, error instanceof Error ? error.message : 'Não foi possível iniciar a sessão.', 'error'));
 </script>

@@ -65,49 +65,101 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <script>
+  interface Job {
+    id: string;
+    title: string;
+    location: string;
+    area?: string;
+    type?: string;
+    summary?: string;
+    requirements?: string[];
+    responsibilities?: string[];
+    benefits?: string[];
+  }
+
+  interface JobsResponse {
+    jobs?: Job[];
+  }
+
+  interface ApplyResponse {
+    csrf?: string;
+    protocol?: string;
+    error?: string;
+  }
+
+  function getElement<T extends Element>(selector: string, root: ParentNode = document): T {
+    const element = root.querySelector<T>(selector);
+    if (!element) throw new Error(`Elemento não encontrado: ${selector}`);
+    return element;
+  }
+
   const api = '/api.php';
-  const jobsList = document.querySelector('#jobs-list');
-  const jobsStatus = document.querySelector('#jobs-status');
-  const select = document.querySelector('#vagaId');
-  const titleInput = document.querySelector('#vagaTitulo');
-  const form = document.querySelector('#career-form');
-  const formStatus = document.querySelector('#form-status');
+  const jobsList = getElement<HTMLDivElement>('#jobs-list');
+  const jobsStatus = getElement<HTMLDivElement>('#jobs-status');
+  const select = getElement<HTMLSelectElement>('#vagaId');
+  const titleInput = getElement<HTMLInputElement>('#vagaTitulo');
+  const form = getElement<HTMLFormElement>('#career-form');
+  const formStatus = getElement<HTMLDivElement>('#form-status');
   let csrfToken = '';
-  const escapeHtml = value => String(value || '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-  const renderList = (title, values) => values?.length ? `<div><h4>${title}</h4><ul>${values.map(value => `<li>${escapeHtml(value)}</li>`).join('')}</ul></div>` : '';
-  function chooseJob(id, title) { select.value = id; titleInput.value = title; document.querySelector('#candidatura')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => document.querySelector('#nome')?.focus(), 550); }
+  const escapeHtml = (value: unknown): string => String(value || '').replace(/[&<>'"]/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    "'": '&#39;',
+    '"': '&quot;',
+  }[char] || char));
+  const renderList = (title: string, values?: string[]): string => values?.length
+    ? `<div><h4>${title}</h4><ul>${values.map(value => `<li>${escapeHtml(value)}</li>`).join('')}</ul></div>`
+    : '';
+  function chooseJob(id: string, title: string): void {
+    select.value = id;
+    titleInput.value = title;
+    getElement<HTMLElement>('#candidatura').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => getElement<HTMLInputElement>('#nome').focus(), 550);
+  }
   async function loadJobs() {
     try {
       const response = await fetch(`${api}?action=jobs`, { headers: { Accept: 'application/json' } }); if (!response.ok) throw new Error('service unavailable');
-      const { jobs = [] } = await response.json();
+      const { jobs = [] } = await response.json() as JobsResponse;
       if (!jobs.length) { jobsStatus.textContent = 'Não há vagas publicadas neste momento. Nosso banco de talentos continua aberto.'; return; }
       jobsStatus.hidden = true;
       jobs.forEach(job => {
         const option = document.createElement('option'); option.value = job.id; option.textContent = `${job.title} — ${job.location}`; select.append(option);
         const article = document.createElement('article'); article.className = 'job-card';
         article.innerHTML = `<div class="job-card-head"><div><span>${escapeHtml(job.area || 'Grupo ABR')}</span><h3>${escapeHtml(job.title)}</h3></div><div class="job-tags"><span>${escapeHtml(job.location)}</span>${job.type ? `<span>${escapeHtml(job.type)}</span>` : ''}</div></div><p>${escapeHtml(job.summary)}</p><details><summary>Ver detalhes da vaga</summary><div class="job-details">${renderList('Requisitos',job.requirements)}${renderList('Responsabilidades',job.responsibilities)}${renderList('Informações e benefícios',job.benefits)}</div></details><button class="button job-apply" type="button">Candidatar-se</button>`;
-        article.querySelector('.job-apply').addEventListener('click', () => chooseJob(job.id, job.title)); jobsList.append(article);
+        getElement<HTMLButtonElement>('.job-apply', article).addEventListener('click', () => chooseJob(job.id, job.title)); jobsList.append(article);
       });
     } catch { jobsStatus.textContent = 'As vagas não puderam ser carregadas agora. Você ainda pode se cadastrar no banco de talentos abaixo.'; }
   }
-  select?.addEventListener('change', () => { titleInput.value = select.options[select.selectedIndex]?.textContent?.split(' — ')[0] || 'Banco de talentos'; });
+  select.addEventListener('change', () => { titleInput.value = select.options[select.selectedIndex]?.textContent?.split(' — ')[0] || 'Banco de talentos'; });
   fetch(`${api}?action=csrf`, { headers: { Accept: 'application/json' } })
     .then(response => response.ok ? response.json() : Promise.reject(new Error('csrf')))
-    .then(result => { csrfToken = result.csrf || ''; })
+    .then((result: ApplyResponse) => { csrfToken = result.csrf || ''; })
     .catch(() => { csrfToken = ''; });
-  form?.addEventListener('submit', async event => {
-    event.preventDefault(); if (!form.reportValidity()) return;
-    const file = document.querySelector('#curriculo')?.files?.[0]; if (file && file.size > 5 * 1024 * 1024) { formStatus.className = 'form-status full error'; formStatus.textContent = 'O currículo deve ter no máximo 5 MB.'; return; }
-    const button = form.querySelector('button[type="submit"]'); button.disabled = true; button.textContent = 'Enviando...'; formStatus.className = 'form-status full'; formStatus.textContent = 'Enviando seu currículo com segurança...';
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const file = getElement<HTMLInputElement>('#curriculo').files?.[0];
+    if (file && file.size > 5 * 1024 * 1024) { formStatus.className = 'form-status full error'; formStatus.textContent = 'O currículo deve ter no máximo 5 MB.'; return; }
+    const button = getElement<HTMLButtonElement>('button[type="submit"]', form);
+    button.disabled = true;
+    button.textContent = 'Enviando...';
+    formStatus.className = 'form-status full';
+    formStatus.textContent = 'Enviando seu currículo com segurança...';
     try {
       if (!csrfToken) {
         const csrfResponse = await fetch(`${api}?action=csrf`);
         if (!csrfResponse.ok) throw new Error('O formulário não está disponível no momento. Tente novamente mais tarde.');
-        csrfToken = (await csrfResponse.json()).csrf || '';
+        csrfToken = ((await csrfResponse.json()) as ApplyResponse).csrf || '';
       }
-      const response = await fetch(`${api}?action=apply`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken }, body: new FormData(form) }); const result = await response.json().catch(() => ({})); if (!response.ok) throw new Error(result.error || 'Não foi possível concluir o envio.');
+      const response = await fetch(`${api}?action=apply`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken }, body: new FormData(form) });
+      const result = await response.json().catch(() => ({})) as ApplyResponse;
+      if (!response.ok) throw new Error(result.error || 'Não foi possível concluir o envio.');
       form.reset(); titleInput.value = 'Banco de talentos'; formStatus.className = 'form-status full success'; formStatus.textContent = `Candidatura recebida. Guarde seu protocolo: ${result.protocol}`;
-    } catch (error) { formStatus.className = 'form-status full error'; formStatus.textContent = error.message || 'Não foi possível concluir o envio. Tente novamente.'; }
+    } catch (error) {
+      formStatus.className = 'form-status full error';
+      formStatus.textContent = error instanceof Error ? error.message : 'Não foi possível concluir o envio. Tente novamente.';
+    }
     finally { button.disabled = false; button.textContent = 'Enviar candidatura'; }
   });
   loadJobs();
