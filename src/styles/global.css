@@ -50,3 +50,8 @@ body.page-empresa .history-section{padding:64px 0}
   body.page-empresa .empresa-principios li{grid-template-columns:48px 1fr;gap:14px;padding:18px 0}
   body.page-empresa .empresa-principio-numero{font-size:1.5rem}
 }
+
+/* Mapa integrado a pagina Empresa (sem iframe) */
+body.page-empresa .area-section{padding:0;background:#fff}
+body.page-empresa .empresa-mapa-wrap{width:100%}
+body.page-empresa .area-map iframe{display:none}
