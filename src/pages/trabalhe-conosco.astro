@@ -93,6 +93,12 @@ import Base from '../layouts/Base.astro';
     return element;
   }
 
+  function trackEvent(name: string, params: Record<string, unknown> = {}): void {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, page_path: location.pathname, ...params });
+    window.gtag?.('event', name, params);
+  }
+
   const api = '/api.php';
   const jobsList = getElement<HTMLDivElement>('#jobs-list');
   const jobsStatus = getElement<HTMLDivElement>('#jobs-status');
@@ -140,7 +146,7 @@ import Base from '../layouts/Base.astro';
     event.preventDefault();
     if (!form.reportValidity()) return;
     const file = getElement<HTMLInputElement>('#curriculo').files?.[0];
-    if (file && file.size > 5 * 1024 * 1024) { formStatus.className = 'form-status full error'; formStatus.textContent = 'O currículo deve ter no máximo 5 MB.'; return; }
+    if (file && file.size > 5 * 1024 * 1024) { formStatus.className = 'form-status full error'; formStatus.textContent = 'O currículo deve ter no máximo 5 MB.'; trackEvent('application_error', { vacancy_id: select.value, vacancy_title: titleInput.value, error_reason: 'file_too_large' }); return; }
     const button = getElement<HTMLButtonElement>('button[type="submit"]', form);
     button.disabled = true;
     button.textContent = 'Enviando...';
@@ -155,10 +161,12 @@ import Base from '../layouts/Base.astro';
       const response = await fetch(`${api}?action=apply`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken }, body: new FormData(form) });
       const result = await response.json().catch(() => ({})) as ApplyResponse;
       if (!response.ok) throw new Error(result.error || 'Não foi possível concluir o envio.');
+      trackEvent('application_submit', { vacancy_id: select.value, vacancy_title: titleInput.value, protocol: result.protocol || '' });
       form.reset(); titleInput.value = 'Banco de talentos'; formStatus.className = 'form-status full success'; formStatus.textContent = `Candidatura recebida. Guarde seu protocolo: ${result.protocol}`;
     } catch (error) {
       formStatus.className = 'form-status full error';
       formStatus.textContent = error instanceof Error ? error.message : 'Não foi possível concluir o envio. Tente novamente.';
+      trackEvent('application_error', { vacancy_id: select.value, vacancy_title: titleInput.value, error_reason: error instanceof Error ? error.message : 'unknown' });
     }
     finally { button.disabled = false; button.textContent = 'Enviar candidatura'; }
   });

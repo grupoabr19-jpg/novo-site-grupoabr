@@ -126,6 +126,12 @@ import Base from '../layouts/Base.astro';
     return element;
   }
 
+  function trackEvent(name: string, params: Record<string, unknown> = {}): void {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, page_path: location.pathname, ...params });
+    window.gtag?.('event', name, params);
+  }
+
   function getFormControl(form: HTMLFormElement, name: string): HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement {
     const control = form.elements.namedItem(name);
     if (!(control instanceof HTMLInputElement) && !(control instanceof HTMLTextAreaElement) && !(control instanceof HTMLSelectElement)) {
@@ -332,6 +338,7 @@ import Base from '../layouts/Base.astro';
       if (!csrf) await request('session');
       const result = await request('login', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
       if (!result.user) throw new Error('Resposta de autenticação inválida.');
+      trackEvent('login_success', { user_role: result.user.role || 'user' });
       await showDashboard(result.user);
       csrf = result.csrf || csrf;
     } catch (error) {
@@ -347,6 +354,7 @@ import Base from '../layouts/Base.astro';
     try {
       if (!csrf) await request('session');
       const result = await request('register', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
+      trackEvent('register_submit', {});
       form.reset();
       setStatus(status, result.message || 'Cadastro solicitado.', 'success');
     } catch (error) {
@@ -371,6 +379,7 @@ import Base from '../layouts/Base.astro';
     const data = Object.fromEntries(new FormData(form));
     try {
       await request('save-vacancy', { method: 'POST', body: data });
+      trackEvent('vacancy_save', { vacancy_status: String(data.status || '') });
       form.reset();
       setStatus(status, 'Vaga salva.', 'success');
       await loadVacancies();

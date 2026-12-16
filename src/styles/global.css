@@ -4,33 +4,40 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .brand{display:flex;align-items:center;justify-content:center;width:118px;height:58px;padding:6px 12px;background:var(--blue);border-radius:4px;overflow:hidden}.brand img{width:100%;height:100%;object-fit:contain}.brand.inverse{width:160px;height:96px;padding:0;background:transparent}
 
-/* ===== Pagina Empresa: hero compacto + Missao/Visao/Cultura (2026) ===== */
+/* ===== Pagina Empresa: hierarquia de titulos padronizada (2026) ===== */
+/* Escala unica: eyebrow 0.76rem / titulo de secao 2rem-2.6rem / lead 1.05rem / titulo hero 2.6rem-4rem */
 body.page-empresa .section{padding:64px 0}
-body.page-empresa .empresa-hero{padding:38px 0 52px;background-image:linear-gradient(90deg,rgba(255,232,201,.96) 0%,rgba(255,249,240,.88) 45%,rgba(37,53,117,.28) 100%),url('/images/heroes/empresa-aerea.webp');background-size:cover;background-position:center;background-repeat:no-repeat;color:var(--navy)}
-body.page-empresa .empresa-hero .breadcrumbs{margin-bottom:14px}
-body.page-empresa .empresa-hero .eyebrow{color:#a95800;margin-bottom:10px}
-body.page-empresa .empresa-hero-title{display:flex;flex-direction:column;gap:0;font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.02;margin:0 0 16px}
+body.page-empresa .empresa-hero{padding:56px 0 68px;background-image:linear-gradient(90deg,rgba(255,232,201,.97) 0%,rgba(255,249,240,.92) 45%,rgba(37,53,117,.30) 100%),url('/images/heroes/empresa-aerea.webp');background-size:cover;background-position:center;background-repeat:no-repeat;color:var(--navy)}
+body.page-empresa .empresa-hero .breadcrumbs{color:var(--blue);margin-bottom:16px}
+body.page-empresa .empresa-hero .breadcrumbs a{color:var(--blue)}
+body.page-empresa .empresa-hero .eyebrow{color:#a95800;margin-bottom:12px}
+body.page-empresa .empresa-hero-title{display:flex;flex-direction:column;gap:0;font-size:clamp(2.6rem,4.4vw,4rem);line-height:1.04;margin:0 0 18px;color:var(--blue)}
 body.page-empresa .empresa-hero-title span{display:block}
-body.page-empresa .empresa-hero .lead{max-width:640px;margin:0}
+body.page-empresa .empresa-hero .lead{max-width:640px;margin:0;color:#33415e;font-size:1.05rem}
+body.page-empresa .section .title{font-size:clamp(2rem,3.4vw,2.6rem);line-height:1.08;letter-spacing:-.03em;color:var(--blue);margin:0 0 18px}
+body.page-empresa .section .eyebrow{margin-bottom:12px}
 body.page-empresa .empresa-missao{background:#fff}
 body.page-empresa .empresa-missao-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
-body.page-empresa .empresa-missao .title{color:var(--blue);margin-bottom:0}
+body.page-empresa .empresa-missao .title{color:var(--blue);margin-bottom:0;font-size:clamp(2.4rem,4vw,3.4rem);line-height:1.05}
 body.page-empresa .empresa-missao-text{border-left:4px solid var(--orange);padding-left:clamp(20px,3vw,36px)}
 body.page-empresa .empresa-missao-text p{margin:0 0 16px;color:#3d4756;font-size:1.05rem}
 body.page-empresa .empresa-missao-text p:last-child{margin-bottom:0}
 body.page-empresa .empresa-missao-frase{font-weight:800;color:var(--blue)}
 body.page-empresa .empresa-visao{background:#f1f2f4}
 body.page-empresa .empresa-visao .title{color:var(--blue)}
-body.page-empresa .empresa-visao-intro{max-width:760px;color:#3d4756;margin:0 0 36px}
-body.page-empresa .empresa-pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px)}
-body.page-empresa .empresa-pilares article{border-top:4px solid var(--orange);padding-top:18px}
+body.page-empresa .empresa-visao-intro{max-width:760px;color:#3d4756;margin:0 0 36px;font-size:1.05rem}
+body.page-empresa .empresa-pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,32px)}
+body.page-empresa .empresa-pilares article{border-top:4px solid var(--orange);padding:22px 20px 20px;background:#fff;border-radius:0 0 12px 12px;transition:transform .25s ease,box-shadow .25s ease}
+body.page-empresa .empresa-pilares article:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(20,39,88,.14)}
 body.page-empresa .empresa-pilares h3{color:var(--blue);margin:0 0 10px;font-size:1.15rem}
 body.page-empresa .empresa-pilares p{margin:0;color:#3d4756}
 body.page-empresa .empresa-cultura{background:#fff}
-body.page-empresa .empresa-cultura-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:start}
-body.page-empresa .empresa-cultura-filosofia{display:flex;flex-direction:column;color:var(--blue);margin-bottom:20px}
+body.page-empresa .empresa-cultura-head{text-align:center;max-width:760px;margin:0 auto 40px}
+body.page-empresa .empresa-cultura-head .title{color:var(--blue)}
+body.page-empresa .empresa-cultura-head p{color:#3d4756;margin:0 auto}
+body.page-empresa .empresa-cultura-filosofia{display:flex;flex-direction:column;margin-bottom:16px}
 body.page-empresa .empresa-cultura-filosofia span{display:block}
-body.page-empresa .empresa-cultura-grid > div > p{color:#3d4756;max-width:420px}
+body.page-empresa .empresa-cultura-principios{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
 body.page-empresa .empresa-principios{list-style:none;margin:0;padding:0}
 body.page-empresa .empresa-principios li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
 body.page-empresa .empresa-principios li:first-child{padding-top:0}
@@ -39,14 +46,20 @@ body.page-empresa .empresa-principio-numero{font-size:1.9rem;font-weight:900;lin
 body.page-empresa .empresa-principios h3{color:var(--blue);margin:0 0 8px;font-size:1.15rem}
 body.page-empresa .empresa-principios p{margin:0;color:#3d4756}
 body.page-empresa .history-section{padding:64px 0}
+body.page-empresa .empresa-unidades-intro{margin:26px 0 0;max-width:760px;color:#3d4756}
+body.page-empresa .units-section{padding-bottom:88px}
+body.page-empresa .empresa-area-head{margin-bottom:8px}
+body.page-empresa .empresa-area-head .title{color:var(--blue)}
 @media(max-width:900px){
-  body.page-empresa .empresa-hero{padding:30px 0 44px}
-  body.page-empresa .empresa-missao-grid,body.page-empresa .empresa-cultura-grid{grid-template-columns:1fr;gap:28px}
-  body.page-empresa .empresa-pilares{grid-template-columns:1fr;gap:24px}
+  body.page-empresa .empresa-hero{padding:44px 0 56px}
+  body.page-empresa .empresa-missao-grid,body.page-empresa .empresa-cultura-principios{grid-template-columns:1fr;gap:28px}
+  body.page-empresa .empresa-pilares{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:600px){
   body.page-empresa .section{padding:52px 0}
-  body.page-empresa .empresa-hero-title{font-size:clamp(2rem,11vw,2.9rem)}
+  body.page-empresa .empresa-hero-title{font-size:clamp(2.1rem,11vw,2.9rem)}
+  body.page-empresa .section .title{font-size:clamp(1.8rem,8vw,2.2rem)}
+  body.page-empresa .empresa-missao .title{font-size:clamp(2rem,9vw,2.6rem)}
   body.page-empresa .empresa-principios li{grid-template-columns:48px 1fr;gap:14px;padding:18px 0}
   body.page-empresa .empresa-principio-numero{font-size:1.5rem}
 }
@@ -55,3 +68,44 @@ body.page-empresa .history-section{padding:64px 0}
 body.page-empresa .area-section{padding:0;background:#fff}
 body.page-empresa .empresa-mapa-wrap{width:100%}
 body.page-empresa .area-map iframe{display:none}
+
+/* Ajustes de legibilidade e proporção — revisão visual 16/12/2026 */
+body.page-empresa .empresa-hero {
+  min-height: 520px;
+  padding: clamp(78px, 10vw, 132px) 0 clamp(86px, 10vw, 128px);
+  background-color: #142758;
+  background-image:
+    linear-gradient(90deg, rgba(20, 39, 88, .98) 0%, rgba(20, 39, 88, .92) 38%, rgba(20, 39, 88, .42) 69%, rgba(20, 39, 88, .12) 100%),
+    url('/images/heroes/empresa-aerea.webp');
+  background-position: center, right center;
+  background-size: cover, auto 100%;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+body.page-empresa .empresa-hero .breadcrumbs,
+body.page-empresa .empresa-hero .breadcrumbs a,
+body.page-empresa .empresa-hero .lead { color: #f7f9ff; }
+body.page-empresa .empresa-hero .eyebrow { color: #ffc36e; }
+body.page-empresa .empresa-hero-title { color: #fff; font-size: clamp(2.35rem, 4vw, 3.8rem); }
+body.page-empresa .empresa-hero::after { border-color: rgba(241, 136, 0, .72); }
+
+/* Escala compartilhada de títulos de seção em todo o site. */
+.title,
+body.page-empresa .section .title,
+body.page-empresa .empresa-missao .title {
+  font-size: clamp(1.65rem, 2.7vw, 2.55rem);
+  line-height: 1.1;
+}
+
+body.page-empresa .empresa-missao .title { font-size: clamp(1.8rem, 3vw, 2.65rem); }
+
+@media (max-width: 700px) {
+  body.page-empresa .empresa-hero {
+    min-height: 500px;
+    padding: 72px 0 84px;
+    background-position: center, 72% center;
+    background-size: cover, auto 100%;
+  }
+  body.page-empresa .empresa-hero-title { font-size: clamp(2.15rem, 10vw, 3rem); }
+}

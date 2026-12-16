@@ -719,7 +719,7 @@ body {
   grid-template-columns: repeat(7, minmax(140px, 1fr));
   gap: 16px;
   padding-top: 180px;
-  padding-bottom: 220px;
+  padding-bottom: 64px;
 }
 .timeline-line {
   position: absolute;

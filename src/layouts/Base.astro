@@ -25,6 +25,13 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
 <meta name="description" content={description}><link rel="canonical" href={new URL(canonical,site.domain)}>
 {noindex && <meta name="robots" content="noindex, nofollow">}
 <meta property="og:title" content={fullTitle}><meta property="og:description" content={description}><meta property="og:type" content="website"><meta property="og:url" content={new URL(canonical,site.domain)}><meta property="og:image" content={new URL(image,site.domain)}>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-WZR6V7HYWK"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WZR6V7HYWK');
+</script>
 <meta name="theme-color" content="#142758"><link rel="icon" href="/favicon.ico" sizes="any"><script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head><body class={pageClass}>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -180,8 +187,35 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
   document.addEventListener('pointerdown',event=>{
     if(whatsappWidget&&!whatsappWidget.contains(event.target as Node))setWhatsappOpen(false);
   });
-  document.addEventListener('click',e=>{const a=(e.target as Element).closest('a');if(!a)return; if(a.href.includes('wa.me')) window.dataLayer?.push({event:'whatsapp_click',page_path:location.pathname,cta_code:new URL(a.href).searchParams.get('text')?.match(/Código: ([^.]+)/)?.[1]||'unknown'}); if(a.href.startsWith('tel:')) window.dataLayer?.push({event:'phone_click',page_path:location.pathname});});
-  declare global { interface Window { dataLayer?: Record<string,unknown>[] } }
+  declare global { interface Window { dataLayer?: Record<string,unknown>[]; gtag?: (...args: unknown[]) => void; } }
+  const trackEvent = (name: string, params: Record<string, unknown> = {}) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, page_path: location.pathname, ...params });
+    window.gtag?.('event', name, params);
+  };
+  document.addEventListener('click', event => {
+    const anchor = (event.target as Element).closest('a');
+    if (!anchor) return;
+    const href = anchor.href || '';
+    if (href.includes('wa.me')) {
+      const text = new URL(href).searchParams.get('text') || '';
+      trackEvent('whatsapp_click', {
+        cta_code: text.match(/Código: ([^.]+)/)?.[1] || 'unknown',
+        cta_interest: text.match(/atendimento sobre (.*?)\./)?.[1] || '',
+        cta_origin: text.match(/Origem: (.*?)\./)?.[1] || '',
+        cta_position: text.match(/Botão: (.*?)\./)?.[1] || '',
+        cta_department: text.match(/falar com o setor de (.*)\./)?.[1] || '',
+        link_url: href,
+      });
+      return;
+    }
+    if (href.startsWith('tel:')) { trackEvent('phone_click', { link_url: href }); return; }
+    if (href.startsWith('mailto:')) { trackEvent('email_click', { link_url: href }); return; }
+    const downloadName = anchor.dataset.download;
+    if (downloadName) { trackEvent('download_click', { document_name: downloadName, link_url: href }); return; }
+    if (href.includes('online.anyflip.com')) { trackEvent('catalog_click', { link_url: href }); return; }
+    if (href.includes('tourbrasil360.com')) { trackEvent('tour_click', { link_url: href }); }
+  });
 </script>
 <script>
   if(location.pathname==='/empresa/'||location.pathname==='/empresa'){const art=document.querySelector<HTMLElement>('.industrial-art');if(art){const video=document.createElement('div');video.className='institutional-video';video.innerHTML='<iframe src="https://www.youtube.com/embed/OZMYY4WcHbk?start=3&rel=0" title="Vídeo institucional do Grupo ABR" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';art.replaceWith(video);}}
