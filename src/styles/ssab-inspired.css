@@ -1250,6 +1250,24 @@ body {
 .page-hero.has-product-photo .eyebrow { color: #ffb553; }
 .page-hero.has-product-photo .lead { color: #f3f6ff; }
 
+/* Heros internos: contraste consistente para todos os textos das páginas */
+.page-hero:not(.has-product-photo),
+.page-hero:has(~ .section.principles-section) {
+  background-color: var(--navy);
+  background-image: linear-gradient(105deg, rgba(20,39,88,.99), rgba(20,39,88,.86));
+  color: #fff;
+}
+.page-hero:not(.has-product-photo) .display,
+.page-hero:not(.has-product-photo) .lead,
+.page-hero:not(.has-product-photo) .breadcrumbs,
+.page-hero:not(.has-product-photo) .breadcrumbs a,
+.page-hero:has(~ .section.principles-section) .display,
+.page-hero:has(~ .section.principles-section) .lead,
+.page-hero:has(~ .section.principles-section) .breadcrumbs,
+.page-hero:has(~ .section.principles-section) .breadcrumbs a { color: #f3f6ff; }
+.page-hero:not(.has-product-photo) .eyebrow,
+.page-hero:has(~ .section.principles-section) .eyebrow { color: #ffb553; }
+
 .product-hero-grid {
   position: relative;
   z-index: 2;

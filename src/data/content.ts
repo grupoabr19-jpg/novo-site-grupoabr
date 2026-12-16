@@ -185,7 +185,7 @@ products.forEach((product) => Object.assign(product, originalProductContent[prod
 // Apenas imagens identificadas como pertencentes ao produto devem aparecer no hero.
 // Fallbacks genéricos são evitados para não associar uma foto ao produto errado.
 products.forEach((product) => {
-  product.image = undefined;
+  // Mantém as imagens específicas cadastradas para cada produto.
   if (product.slug === 'telhas-pir') {
     product.image = '/images/works/coberturas-industriais.png';
     product.imageAlt = 'Galpão com cobertura termoisolante';
