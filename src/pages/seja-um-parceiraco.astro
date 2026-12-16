@@ -43,11 +43,13 @@ const markets = ['Indústrias e empresas de transformação', 'Construção civi
   .partner-intro .narrow-copy { text-align:center; }
   .partner-stats { display:grid; grid-template-columns:repeat(5, 1fr); gap:18px; margin-top:55px; }
   .partner-stats div { border-top:3px solid var(--orange); padding-top:14px; display:grid; gap:5px; }
+  .partner-stats div, .partner-benefits article, .partner-culture div { transition: transform .24s ease, box-shadow .24s ease, background-color .24s ease, border-color .24s ease; }
+  .partner-stats div:hover, .partner-benefits article:hover, .partner-culture div:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(20,39,88,.14); }
   .partner-stats strong { color:var(--navy); font-size:1.65rem; }
   .partner-stats span { color:#56627a; font-size:.9rem; }
   .partner-benefits { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:34px; }
   .partner-benefits article { background:#fff; padding:26px; border-top:3px solid transparent; }
-  .partner-benefits article:hover { border-top-color:var(--orange); }
+  .partner-benefits article:hover { border-top-color:var(--orange); background:#fffaf2; }
   .partner-benefits h3 { color:var(--navy); font-size:1.15rem; }
   .partner-benefits p { color:#5a667b; }
   .market-list { display:grid; grid-template-columns:1fr 1fr; gap:15px 22px; padding-top:20px; }
