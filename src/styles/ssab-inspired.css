@@ -1249,12 +1249,15 @@ body {
 }
 .page-hero.has-product-photo .eyebrow { color: #ffb553; }
 .page-hero.has-product-photo .lead { color: #f3f6ff; }
+.page-hero.has-product-photo .display { color: #fff !important; }
 
 /* Heros internos: contraste consistente para todos os textos das páginas */
 .page-hero:not(.has-product-photo),
 .page-hero:has(~ .section.principles-section) {
   background-color: var(--navy);
-  background-image: linear-gradient(105deg, rgba(20,39,88,.99), rgba(20,39,88,.86));
+  background-image: linear-gradient(105deg, rgba(20,39,88,.9) 0%, rgba(20,39,88,.7) 55%, rgba(20,39,88,.38) 100%), url('/images/heroes/empresa-aerea.webp');
+  background-position: center;
+  background-size: cover;
   color: #fff;
 }
 .page-hero:not(.has-product-photo) .display,
@@ -1265,8 +1268,21 @@ body {
 .page-hero:has(~ .section.principles-section) .lead,
 .page-hero:has(~ .section.principles-section) .breadcrumbs,
 .page-hero:has(~ .section.principles-section) .breadcrumbs a { color: #f3f6ff; }
+.page-hero:not(.has-product-photo) .display,
+.page-hero:has(~ .section.principles-section) .display { color: #fff !important; }
 .page-hero:not(.has-product-photo) .eyebrow,
 .page-hero:has(~ .section.principles-section) .eyebrow { color: #ffb553; }
+
+.page-produtos-bobininha-slitada .page-hero,
+.page-produtos-bobina-slitada .page-hero,
+.page-produtos-chapas-de-aco .page-hero { background-image: linear-gradient(105deg, rgba(20,39,88,.9), rgba(20,39,88,.38)), url('/images/works/perfil-simples-enrijecido.png'); }
+.page-produtos-laminados .page-hero,
+.page-produtos-vergalhao .page-hero,
+.page-produtos-viga-w-e-i .page-hero { background-image: linear-gradient(105deg, rgba(20,39,88,.9), rgba(20,39,88,.38)), url('/images/works/vigas-w-i.png'); }
+.page-produtos-telhas .page-hero { background-image: linear-gradient(105deg, rgba(20,39,88,.9), rgba(20,39,88,.38)), url('/images/works/telhas-metalicas.png'); }
+.page-produtos-perfil-estrutural .page-hero,
+.page-produtos-tubos-e-metalons .page-hero { background-image: linear-gradient(105deg, rgba(20,39,88,.9), rgba(20,39,88,.38)), url('/images/works/perfil-simples-cantoneiras.png'); }
+.page-produtos-malha .page-hero { background-image: linear-gradient(105deg, rgba(20,39,88,.9), rgba(20,39,88,.38)), url('/images/works/perfil-simples-cantoneiras.png'); }
 
 .product-hero-grid {
   position: relative;
