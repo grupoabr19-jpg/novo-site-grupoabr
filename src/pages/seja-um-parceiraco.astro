@@ -30,7 +30,8 @@ const markets = ['Indústrias e empresas de transformação', 'Construção civi
 </Base>
 
 <style>
-  .partner-hero { background-image: linear-gradient(105deg, rgba(20,39,88,.96), rgba(20,39,88,.5)), url('/images/works/coberturas-industriais-2.png'); }
+  .partner-hero { padding: clamp(58px, 6vw, 88px) 0 clamp(52px, 6vw, 78px); background-image: linear-gradient(105deg, rgba(20,39,88,.96), rgba(20,39,88,.5)), url('/images/works/coberturas-industriais-2.png'); }
+  .partner-hero .display { font-size: clamp(3.5rem, 5.5vw, 5.8rem); line-height: .94; max-width: 760px; }
   .partner-hero-grid { display:grid; grid-template-columns:minmax(0, 1fr) 300px; gap:clamp(40px, 8vw, 120px); align-items:center; }
   .partner-hero-grid > div:first-child { max-width:720px; }
   .partner-hero-grid p:not(.lead) { color:#e5ebfa; max-width:650px; }
