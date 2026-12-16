@@ -87,4 +87,17 @@ document.querySelector('.next')?.addEventListener('click',()=>{show(current+1);p
   testimonialDots.forEach((dot, i) => dot.addEventListener('click', () => showTestimonial(i)));
   showTestimonial(0);
 </script>
+<script is:inline>
+  const specialistCard = document.querySelector('.catalog-specialist-card');
+  if (specialistCard && !document.querySelector('.catalog-representative-card')) {
+    const card = document.createElement('a');
+    card.className = 'catalog-representative-card';
+    card.href = 'https://wa.me/5535997709232?text=Ol%C3%A1%2C%20quero%20saber%20como%20ser%20representante%20comercial%20do%20Grupo%20ABR';
+    card.target = '_blank';
+    card.rel = 'noopener';
+    card.setAttribute('aria-label', 'Seja um representante comercial do Grupo ABR pelo WhatsApp');
+    card.innerHTML = '<small>Oportunidade</small><strong>Seja um representante</strong><span>Falar com o Grupo ABR <span aria-hidden="true">↗</span></span>';
+    specialistCard.parentElement?.append(card);
+  }
+</script>
 </Base>
