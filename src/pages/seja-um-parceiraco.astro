@@ -1,4 +1,66 @@
 ---
-import Base from '../layouts/Base.astro'; import {whatsappLink} from '../config';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../config';
+
+const contact = whatsappLink({ interest: 'representação comercial do Grupo ABR', page: 'Seja um representante', position: 'CTA da página', code: 'SITE-REPRESENTANTE' });
+const stats = [['18 anos', 'de experiência no mercado do aço'], ['25 mil+', 'clientes atendidos'], ['3 mil+', 'cidades alcançadas'], ['10 estados', 'e o Distrito Federal atendidos'], ['2 unidades', 'estrategicamente localizadas']];
+const benefits = [
+  ['Mais produtos, mais oportunidades', 'Aços planos e longos, telhas, perfis, tubos, chapas, bobinas, vergalhões, malhas e muito mais.'],
+  ['Uma marca que abre portas', 'Uma empresa com história, credibilidade e experiência no fornecimento de soluções em aço.'],
+  ['Estrutura para entregar', 'Unidades de transformação, estoque, frota própria e parceiros logísticos para dar agilidade ao cliente.'],
+  ['Potencial de vendas recorrentes', 'O aço está presente diariamente na construção civil, na indústria, no agronegócio e em diversos setores.'],
+  ['Uma parceria para crescer', 'Valorizamos quem conhece o mercado, constrói relacionamentos e identifica oportunidades.']
+];
+const markets = ['Indústrias e empresas de transformação', 'Construção civil e construtoras', 'Estruturas metálicas e serralherias', 'Revendas e lojas de materiais', 'Agronegócio e energia solar', 'Depósitos de ferro e aço'];
 ---
-<Base title="Seja um Parceiraço" description="Converse com o Grupo ABR sobre relacionamento comercial."><header class="page-hero"><div class="container"><span class="eyebrow">Relacionamento</span><h1 class="display">Seja um Parceiraço</h1><p class="lead">Conte sobre sua empresa, os produtos de interesse e a região de atendimento.</p></div></header><section class="section"><div class="container split"><div><h2 class="title">Uma conversa objetiva começa com contexto.</h2><p class="lead">Informe segmento, cidade, produtos de interesse e frequência estimada de compra. O atendimento indicará os próximos passos aplicáveis.</p></div><a class="button" href={whatsappLink({interest:'ser um Parceiraço do Grupo ABR',page:'Seja um Parceiraço',position:'CTA principal',code:'SITE-PARCEIRACO-TOPO'})}>Iniciar conversa</a></div></section></Base>
+
+<Base title="Seja um representante" description="Represente o Grupo ABR e leve soluções em aço para novos mercados, clientes e oportunidades.">
+  <header class="page-hero partner-hero"><div class="container partner-hero-grid"><div><span class="eyebrow">Representação comercial</span><h1 class="display">Seja um representante do Grupo ABR</h1><p class="lead">Você conhece o mercado. Nós temos a estrutura para você ir mais longe.</p><p>O Grupo ABR está em expansão e busca representantes comerciais que queiram crescer conosco, abrir novos mercados e construir parcerias de longo prazo.</p><a class="button" href={contact} target="_blank" rel="noopener">Quero ser um representante <Icon name="arrow-right" size={18} /></a></div><div class="partner-hero-card"><span>Seu mercado</span><strong>+</strong><span>nossa estrutura</span><strong>=</strong><b>novos negócios</b></div></div></header>
+
+  <section class="section partner-intro"><div class="container narrow-copy"><span class="eyebrow">Uma parceria com propósito</span><h2 class="title">A força de uma empresa que você terá orgulho de representar</h2><p class="lead">Sua experiência comercial, aliada à força do Grupo ABR, pode transformar o potencial da sua região em grandes negócios.</p><p>Desde 2008, investimos em tecnologia, capacidade produtiva, infraestrutura e logística. Nossa cultura valoriza proximidade, confiança, agilidade e crescimento construído em conjunto.</p><p>Com unidades em Minas Gerais e no Rio de Janeiro, construímos uma trajetória sustentada pela qualidade dos produtos, pela agilidade nas entregas e pela confiança de milhares de clientes.</p></div><div class="container partner-stats">{stats.map(([number, text]) => <div><strong>{number}</strong><span>{text}</span></div>)}</div></section>
+
+  <section class="section soft"><div class="container"><span class="eyebrow">Por que representar o Grupo ABR?</span><h2 class="title">Uma estrutura preparada para fazer sua região crescer</h2><div class="partner-benefits">{benefits.map(([title, text]) => <article><div class="card-icon"><Icon name="check" size={20} /></div><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+
+  <section class="section"><div class="container split partner-markets"><div><span class="eyebrow">Um mercado de oportunidades</span><h2 class="title">Diversos segmentos ao seu alcance</h2><p class="lead">Quantos dos seus clientes já compram aço de outros fornecedores?</p><p>Ao representar o Grupo ABR, você poderá ampliar sua participação nesses negócios e explorar novas oportunidades em diferentes setores.</p></div><div class="market-list">{markets.map((market) => <div><Icon name="check" size={18} /><span>{market}</span></div>)}</div></div><div class="container partner-statement">Uma única representação. Diversos mercados. Novas possibilidades de faturamento.</div></section>
+
+  <section class="section soft"><div class="container narrow-copy"><span class="eyebrow">Quem procuramos</span><h2 class="title">Pessoas com vontade de crescer</h2><p class="lead">Queremos conhecer profissionais com perfil empreendedor, habilidade de negociação, conhecimento da sua região e disposição para desenvolver novos negócios.</p><p>Se você já atua com representação comercial, possui uma carteira de clientes ou enxerga oportunidades no mercado do aço, queremos conversar com você.</p><div class="partner-culture"><div><strong>Parceiraço</strong><span>Proximidade para construir junto</span></div><div><strong>Confiança</strong><span>Relações que duram</span></div><div><strong>Agilidade</strong><span>Estrutura para aproveitar oportunidades</span></div></div></div></section>
+
+  <section class="section partner-final"><div class="container narrow-copy"><span class="eyebrow">O próximo território pode ser o seu</span><h2 class="title">A próxima região a crescer com o Grupo ABR pode ser a sua</h2><p>Você já construiu relacionamentos, conquistou a confiança dos seus clientes e conhece o potencial do seu mercado. Agora, imagine até onde pode chegar com a estrutura do Grupo ABR ao seu lado.</p><p>Apresente-se, conte sobre sua experiência e informe sua região de atuação. Nossa equipe avaliará as oportunidades de parceria.</p><a class="button" href={contact} target="_blank" rel="noopener">Quero representar o Grupo ABR <Icon name="arrow-right" size={18} /></a><p class="partner-signoff">Seja um representante. Seja um ParceirAço!</p></div></section>
+</Base>
+
+<style>
+  .partner-hero { background-image: linear-gradient(105deg, rgba(20,39,88,.96), rgba(20,39,88,.5)), url('/images/works/coberturas-industriais-2.png'); }
+  .partner-hero-grid { display:grid; grid-template-columns:minmax(0, 1fr) 300px; gap:clamp(40px, 8vw, 120px); align-items:center; }
+  .partner-hero-grid > div:first-child { max-width:720px; }
+  .partner-hero-grid p:not(.lead) { color:#e5ebfa; max-width:650px; }
+  .partner-hero-card { border:1px solid rgba(255,255,255,.4); padding:32px 26px; display:grid; gap:10px; color:#fff; text-align:center; background:rgba(20,39,88,.35); }
+  .partner-hero-card span { color:#ffb553; text-transform:uppercase; letter-spacing:.14em; font-size:.8rem; }
+  .partner-hero-card strong { color:#ff8a00; font-size:2rem; line-height:1; }
+  .partner-hero-card b { font-size:1.4rem; }
+  .narrow-copy { max-width:900px; }
+  .partner-intro .narrow-copy { text-align:center; }
+  .partner-stats { display:grid; grid-template-columns:repeat(5, 1fr); gap:18px; margin-top:55px; }
+  .partner-stats div { border-top:3px solid var(--orange); padding-top:14px; display:grid; gap:5px; }
+  .partner-stats strong { color:var(--navy); font-size:1.65rem; }
+  .partner-stats span { color:#56627a; font-size:.9rem; }
+  .partner-benefits { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:34px; }
+  .partner-benefits article { background:#fff; padding:26px; border-top:3px solid transparent; }
+  .partner-benefits article:hover { border-top-color:var(--orange); }
+  .partner-benefits h3 { color:var(--navy); font-size:1.15rem; }
+  .partner-benefits p { color:#5a667b; }
+  .market-list { display:grid; grid-template-columns:1fr 1fr; gap:15px 22px; padding-top:20px; }
+  .market-list div { display:flex; gap:10px; align-items:start; color:var(--navy); }
+  .market-list svg { color:var(--orange); flex:none; }
+  .partner-statement { text-align:center; margin-top:50px; color:var(--navy); font-size:1.2rem; font-weight:700; }
+  .partner-culture { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:38px; }
+  .partner-culture div { padding:20px; background:#fff; border-left:4px solid var(--orange); display:grid; gap:4px; }
+  .partner-culture strong { color:var(--navy); }
+  .partner-culture span { color:#5a667b; font-size:.9rem; }
+  .partner-final { background:var(--navy); color:#eef3ff; text-align:center; }
+  .partner-final .title { color:#fff; }
+  .partner-final .eyebrow,.partner-signoff { color:#ffb553; }
+  .partner-final p { max-width:720px; margin-left:auto; margin-right:auto; }
+  .partner-signoff { font-size:1.3rem; font-weight:700; margin-top:35px; }
+  @media (max-width:800px) { .partner-hero-grid,.partner-stats,.partner-benefits,.partner-culture { grid-template-columns:1fr; } .market-list { grid-template-columns:1fr; } .partner-hero-card { max-width:300px; } }
+</style>
