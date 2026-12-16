@@ -837,6 +837,7 @@ body {
 .clients-track { display: flex; gap: 24px; width: max-content; animation: clients-scroll 46s linear infinite; }
 .client-logo { position: relative; display: grid; place-items: center; width: clamp(210px, 22vw, 280px); height: 126px; padding: 0; flex: 0 0 auto; overflow: hidden; background: #fff; border: 0; }
 .client-logo img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.045); }
+.client-name { padding: 18px 24px; color: var(--navy); font-size: 1rem; font-weight: 800; text-align: center; }
 .client-logo::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 6px var(--blue); pointer-events: none; }
 .client-logo:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .clients-carousel:hover .clients-track,
@@ -1117,7 +1118,7 @@ body {
   padding: clamp(90px, 10vw, 155px) 0 clamp(80px, 9vw, 130px);
   position: relative;
   overflow: hidden;
-  background-image: linear-gradient(90deg, rgba(14,33,79,.98) 0%, rgba(14,33,79,.9) 43%, rgba(14,33,79,.58) 76%, rgba(14,33,79,.35) 100%), url('/images/heroes/img-2844.jpg');
+  background-image: linear-gradient(90deg, rgba(14,33,79,.98) 0%, rgba(14,33,79,.9) 43%, rgba(14,33,79,.58) 76%, rgba(14,33,79,.35) 100%), url('/images/heroes/empresa-aerea.webp');
   background-size: cover;
   background-position: center;
 }

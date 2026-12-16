@@ -180,6 +180,23 @@ const originalProductContent: Record<string, Partial<Product>> = {
 
 products.forEach((product) => Object.assign(product, originalProductContent[product.slug]));
 
+// Imagens de produto disponíveis no acervo atual, usadas como fallback para evitar heróis quebrados.
+const productImageFallbacks: Record<string, string> = {
+  'bobina-slitada': '/images/works/perfil-simples-enrijecido.png',
+  'bobininha-slitada': '/images/works/perfil-simples-enrijecido-2.png',
+  'chapas-de-aco': '/images/works/telhas-metalicas.png',
+  laminados: '/images/works/vigas-w-i.png',
+  malha: '/images/works/vergalhoes.png',
+  'perfil-estrutural': '/images/works/perfil-simples-enrijecido.png',
+  trelica: '/images/works/vergalhoes-3.png',
+  'tubos-e-metalons': '/images/works/perfil-simples-cantoneiras.png',
+  vergalhao: '/images/works/vergalhoes.png',
+  'viga-w-e-i': '/images/works/vigas-w-i.png'
+};
+products.forEach((product) => {
+  if (productImageFallbacks[product.slug]) product.image = productImageFallbacks[product.slug];
+});
+
 export const productRouteSlug = (slug: string) => slug;
 
 export const families = [
