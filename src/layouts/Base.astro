@@ -82,7 +82,7 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
         <div class="mega compact">
           <a href="/downloads/">Downloads</a>
           <a href="/blog/">Blog</a>
-          <a href="https://online.anyflip.com/msiue/araq/mobile/index.html" target="_blank" rel="noopener">Catálogo</a>
+          <a href="https://anyflip.com/msiue/rtvh/" target="_blank" rel="noopener">Catálogo completo 2027</a>
         </div>
       </details>
       <details>
@@ -213,7 +213,7 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
     if (href.startsWith('mailto:')) { trackEvent('email_click', { link_url: href }); return; }
     const downloadName = anchor.dataset.download;
     if (downloadName) { trackEvent('download_click', { document_name: downloadName, link_url: href }); return; }
-    if (href.includes('online.anyflip.com')) { trackEvent('catalog_click', { link_url: href }); return; }
+    if (href.includes('anyflip.com')) { trackEvent('catalog_click', { link_url: href }); return; }
     if (href.includes('tourbrasil360.com')) { trackEvent('tour_click', { link_url: href }); }
   });
 </script>
