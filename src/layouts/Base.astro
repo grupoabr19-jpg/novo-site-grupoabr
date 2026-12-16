@@ -233,4 +233,10 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
     if (node.nodeType === Node.ELEMENT_NODE) removeTitlePeriods(node);
   }))).observe(document.body, { childList: true, subtree: true });
 </script>
+<script is:inline>
+  if (location.pathname === '/empresa/' || location.pathname === '/empresa') {
+    const institutionalVideo = document.querySelector<HTMLIFrameElement>('.institutional-video iframe');
+    if (institutionalVideo) institutionalVideo.src = 'https://www.youtube.com/embed/XMDjKV_oANc?rel=0';
+  }
+</script>
 </body></html>
