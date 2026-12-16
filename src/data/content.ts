@@ -180,21 +180,14 @@ const originalProductContent: Record<string, Partial<Product>> = {
 
 products.forEach((product) => Object.assign(product, originalProductContent[product.slug]));
 
-// Imagens de produto disponíveis no acervo atual, usadas como fallback para evitar heróis quebrados.
-const productImageFallbacks: Record<string, string> = {
-  'bobina-slitada': '/images/works/perfil-simples-enrijecido.png',
-  'bobininha-slitada': '/images/works/perfil-simples-enrijecido-2.png',
-  'chapas-de-aco': '/images/works/telhas-metalicas.png',
-  laminados: '/images/works/vigas-w-i.png',
-  malha: '/images/works/vergalhoes.png',
-  'perfil-estrutural': '/images/works/perfil-simples-enrijecido.png',
-  trelica: '/images/works/vergalhoes-3.png',
-  'tubos-e-metalons': '/images/works/perfil-simples-cantoneiras.png',
-  vergalhao: '/images/works/vergalhoes.png',
-  'viga-w-e-i': '/images/works/vigas-w-i.png'
-};
+// Apenas imagens identificadas como pertencentes ao produto devem aparecer no hero.
+// Fallbacks genéricos são evitados para não associar uma foto ao produto errado.
 products.forEach((product) => {
-  if (productImageFallbacks[product.slug]) product.image = productImageFallbacks[product.slug];
+  product.image = undefined;
+  if (product.slug === 'telhas-pir') {
+    product.image = '/images/works/coberturas-industriais.png';
+    product.imageAlt = 'Galpão com cobertura termoisolante';
+  }
 });
 
 export const productRouteSlug = (slug: string) => slug;

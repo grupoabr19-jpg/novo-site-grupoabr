@@ -1243,6 +1243,13 @@ body {
   color: #cdd5ee;
 }
 
+.page-hero.has-product-photo {
+  background-color: var(--navy);
+  background-image: linear-gradient(90deg, rgba(20,39,88,.99) 0%, rgba(20,39,88,.94) 48%, rgba(20,39,88,.76) 100%);
+}
+.page-hero.has-product-photo .eyebrow { color: #ffb553; }
+.page-hero.has-product-photo .lead { color: #f3f6ff; }
+
 .product-hero-grid {
   position: relative;
   z-index: 2;
