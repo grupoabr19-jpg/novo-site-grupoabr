@@ -119,7 +119,17 @@ footer { background: var(--navy); color: #fff; }
 .footer-grid a { color: #dfe6f7; }
 .footer-grid p, .footer-bottom { color: #bfcbe4; }
 
+/* Ritmo vertical mais compacto e separação visual por faixas. */
+main > .section { padding-block: clamp(56px, 6vw, 72px); }
+body.page-home main > .section:not(.soft):not(.clients-section):not(.testimonials-section) { background: #fff; }
+body.page-home main > .section.soft { background: var(--paper); }
+body.page-home .clients-section,
+body.page-home .testimonials-section { padding-block: clamp(56px, 6vw, 72px); }
+body.page-empresa .empresa-area-head { display: none; }
+body.page-empresa .area-section { padding-top: 0; }
+
 @media (max-width: 700px) {
+  main > .section { padding-block: 48px; }
   body.page-empresa .empresa-hero {
     min-height: 500px;
     padding: 72px 0 84px;
