@@ -45,6 +45,18 @@ export const products: Product[] = [
 ];
 
 const originalProductContent: Record<string, Partial<Product>> = {
+  'telhas-pir': {
+    image: '/images/works/telhas-termo.png',
+    imageAlt: 'Cobertura com telha termoisolante PIR',
+    description: 'A telha PIR combina faces metálicas com núcleo rígido de poliisocianurato. Na referência EasyRoof da MBP, a solução é produzida em linha contínua com injeção de espuma sob alta pressão, favorecendo uniformidade, desempenho e resistência.',
+    applications: ['Galpões industriais e logísticos', 'Centros de distribuição', 'Edificações comerciais', 'Data centers, escolas e centros de eventos', 'Projetos agroindustriais'],
+    benefits: ['Núcleo PIR com baixa condutividade térmica', 'Conforto térmico e potencial de economia de energia', 'Cobertura industrializada, leve e de montagem rápida', 'Boa estanqueidade e resistência conforme especificação'],
+    options: ['Núcleo PIR com densidade de 30 a 42 kg/m³', 'Faces em aço galvanizado ou Galvalume, pré-pintadas ou naturais', 'Comprimentos e espessuras conforme projeto e fornecimento', 'Sobreposição longitudinal e inclinação conforme dimensionamento'],
+    sections: [
+      { title: 'Especificação técnica', paragraphs: ['A referência EasyRoof informa núcleo rígido PIR autoextinguível, condutividade térmica de 0,020 W/m·K e tensão de compressão superior a 130 kPa. A especificação final deve ser conferida na proposta e na documentação aplicável ao produto.'] },
+      { title: 'Aplicações', paragraphs: ['A solução é indicada para coberturas de galpões, centros de distribuição, supermercados, aeroportos, escolas, estádios, edifícios comerciais, escritórios e outras edificações que necessitem controlar a troca de calor.'] }
+    ]
+  },
   'bobininha-slitada': {
     image: '/images/products/legacy/bobininha-slitada.jpg',
     imageAlt: 'Bobininhas slitadas galvanizadas armazenadas na operação do Grupo ABR',

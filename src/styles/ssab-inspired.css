@@ -262,8 +262,9 @@ body {
   align-items: flex-start;
   padding: clamp(55px, 7vh, 74px) 0 105px;
   background-color: #f7f4ee;
+  color: var(--navy);
   background-image:
-    linear-gradient(90deg, rgba(255, 250, 242, .98) 0%, rgba(255, 250, 242, .94) 34%, rgba(255, 250, 242, .66) 56%, rgba(255, 255, 255, .1) 82%),
+    linear-gradient(90deg, rgba(255, 250, 242, .98) 0%, rgba(255, 250, 242, .94) 40%, rgba(255, 255, 255, .6) 72%, rgba(255, 255, 255, .18) 100%),
     var(--hero-image);
   background-position: center, var(--hero-position, center);
   background-size: cover;
@@ -271,23 +272,23 @@ body {
 }
 
 .slide.slide-dark {
-  color: #fff;
+  color: var(--navy);
   background-image:
-    linear-gradient(90deg, rgba(10, 20, 46, .18) 0%, rgba(10, 20, 46, .08) 48%, rgba(10, 20, 46, 0) 72%),
+    linear-gradient(90deg, rgba(255, 250, 242, .98) 0%, rgba(255, 250, 242, .9) 42%, rgba(255, 255, 255, .22) 82%),
     var(--hero-image);
 }
 
-.hero .slide-dark .lead { color: #e2e7f4; }
-.hero .slide-dark .eyebrow { color: #ffad43; }
+.hero .slide-dark .lead { color: #33415e; }
+.hero .slide-dark .eyebrow { color: #a35600; }
 .hero .slide-dark .button.secondary {
-  color: #fff;
-  border-color: rgba(255, 255, 255, .62);
+  color: var(--navy);
+  border-color: rgba(20, 39, 88, .45);
 }
 
 .hero .slide-dark .button.secondary:hover {
-  color: var(--navy);
-  background: #fff;
-  border-color: #fff;
+  color: #fff;
+  background: var(--navy);
+  border-color: var(--navy);
 }
 
 .slide .container {
@@ -311,6 +312,27 @@ body {
 .hero .lead {
   color: #4f5b70;
   max-width: 650px;
+}
+
+/* A mesma leitura cromática em todos os heros: azul ABR sobre fundos claros. */
+.hero .display,
+.hero .slide,
+.hero .slide .lead,
+.hero .slide .eyebrow,
+.page-hero,
+.page-hero .display,
+.page-hero .lead,
+.page-hero .eyebrow,
+.page-hero .breadcrumbs,
+.page-hero .breadcrumbs a {
+  color: var(--navy);
+}
+
+.page-hero {
+  background-color: #f4f6fa;
+  background-image: linear-gradient(90deg, rgba(244, 246, 250, .98), rgba(244, 246, 250, .78)), url('/images/units/cambui.webp');
+  background-position: center, right center;
+  background-size: cover, auto 100%;
 }
 
 .hero .button.secondary {
@@ -1101,7 +1123,7 @@ body {
 }
 
 .page-hero:has(~ .section.principles-section) {
-  background-image: linear-gradient(90deg, rgba(255, 232, 201, .94) 0%, rgba(255, 249, 240, .83) 50%, rgba(255, 255, 255, .48) 100%), url('/images/heroes/empresa-aerea.jpg');
+  background-image: linear-gradient(90deg, rgba(244,246,250,.98), rgba(244,246,250,.72)), url('/images/heroes/empresa-aerea.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1124,15 +1146,15 @@ body {
 
 .page-produtos-bobininha-slitada .page-hero,
 .page-produtos-bobina-slitada .page-hero,
-.page-produtos-chapas-de-aco .page-hero { background-image: linear-gradient(90deg, rgba(14,33,79,.98) 0%, rgba(14,33,79,.86) 40%, rgba(14,33,79,.35) 100%), url('/images/heroes/img-2841.jpg'); }
+.page-produtos-chapas-de-aco .page-hero { background-image: linear-gradient(90deg, rgba(244,246,250,.98), rgba(244,246,250,.72)), url('/images/works/perfil-simples-enrijecido.png'); }
 .page-produtos-laminados .page-hero,
 .page-produtos-vergalhao .page-hero,
-.page-produtos-viga-w-e-i .page-hero { background-image: linear-gradient(90deg, rgba(14,33,79,.98) 0%, rgba(14,33,79,.84) 42%, rgba(14,33,79,.3) 100%), url('/images/heroes/img-2845.jpg'); }
-.page-produtos-telhas .page-hero { background-image: linear-gradient(90deg, rgba(14,33,79,.98) 0%, rgba(14,33,79,.86) 42%, rgba(14,33,79,.3) 100%), url('/images/heroes/img-2844.jpg'); }
+.page-produtos-viga-w-e-i .page-hero { background-image: linear-gradient(90deg, rgba(244,246,250,.98), rgba(244,246,250,.72)), url('/images/works/vigas-w-i.png'); }
+.page-produtos-telhas .page-hero { background-image: linear-gradient(90deg, rgba(244,246,250,.98), rgba(244,246,250,.72)), url('/images/works/telhas-metalicas.png'); }
 .page-produtos-perfil-estrutural .page-hero,
-.page-produtos-tubos-e-metalons .page-hero { background-image: linear-gradient(90deg, rgba(14,33,79,.98) 0%, rgba(14,33,79,.84) 42%, rgba(14,33,79,.3) 100%), url('/images/heroes/img-2845.jpg'); }
+.page-produtos-tubos-e-metalons .page-hero { background-image: linear-gradient(90deg, rgba(244,246,250,.98), rgba(244,246,250,.72)), url('/images/works/perfil-simples-cantoneiras.png'); }
 .page-produtos-malha .page-hero,
-.page-produtos-trelica .page-hero { background-image: linear-gradient(90deg, rgba(14,33,79,.98) 0%, rgba(14,33,79,.75) 42%, rgba(14,33,79,.25) 100%), url('/images/products/trelica-web.jpg'); }
+.page-produtos-trelica .page-hero { background-image: linear-gradient(90deg, rgba(244,246,250,.98), rgba(244,246,250,.72)), url('/images/works/perfil-simples-cantoneiras.png'); }
 
 .home-catalog .grid { grid-template-columns: repeat(4, 1fr); }
 
@@ -1533,6 +1555,28 @@ footer {
   }
 }
 
+/* Títulos de blocos: escala editorial compacta e consistente em todas as páginas. */
+main .section h2.title,
+main .section-heading h2.title,
+main .section-heading .title,
+main .principles-heading .title,
+main .careers-heading h2,
+main .careers-process h2,
+main .application-copy h2,
+main .careers-faq h2,
+main .pir-highlight .title {
+  font-size: clamp(1.45rem, 2.25vw, 2.25rem);
+  line-height: 1.1;
+}
+
+body.page-empresa .empresa-unidades-intro { margin-top: 30px; }
+
+footer { background: var(--navy); }
+footer .footer-grid h2 { color: var(--orange); }
+footer .footer-grid a { color: #dfe6f7; }
+footer .footer-grid p,
+footer .footer-bottom { color: #bfcbe4; }
+
 @media (max-width: 900px) {
   .contact-location-grid { grid-template-columns: 1fr; gap: 36px; }
   .contact-address h2 { max-width: 680px; }
@@ -1768,7 +1812,7 @@ footer {
   background:
     radial-gradient(circle at 86% 18%, rgba(245, 139, 0, .26), transparent 28%),
     linear-gradient(125deg, rgba(12, 25, 58, .96) 0%, rgba(20, 39, 88, .88) 58%, rgba(36, 58, 124, .82) 100%),
-    url('/images/heroes/empresa-aerea.jpg') center 64% / cover no-repeat;
+    url('/images/heroes/empresa-aerea.webp') center 64% / cover no-repeat;
 }
 
 .careers-hero::before {

@@ -100,6 +100,25 @@ body.page-empresa .empresa-missao .title {
 
 body.page-empresa .empresa-missao .title { font-size: clamp(1.8rem, 3vw, 2.65rem); }
 
+/* Cultura ABR: texto de abertura em 25% e princípios em 75%. */
+body.page-empresa .empresa-cultura .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+body.page-empresa .empresa-cultura-head { margin: 0; text-align: left; }
+body.page-empresa .empresa-cultura-principios { gap: 28px; }
+body.page-empresa .empresa-principios li { padding-block: 16px; }
+body.page-empresa .empresa-principios li:first-child { padding-top: 0; }
+body.page-empresa .empresa-principios li:last-child { padding-bottom: 16px; }
+
+/* Rodapé unificado com os tokens oficiais ABR. */
+footer { background: var(--navy); color: #fff; }
+.footer-grid h2 { color: var(--orange); }
+.footer-grid a { color: #dfe6f7; }
+.footer-grid p, .footer-bottom { color: #bfcbe4; }
+
 @media (max-width: 700px) {
   body.page-empresa .empresa-hero {
     min-height: 500px;
@@ -108,4 +127,5 @@ body.page-empresa .empresa-missao .title { font-size: clamp(1.8rem, 3vw, 2.65rem
     background-size: cover, auto 100%;
   }
   body.page-empresa .empresa-hero-title { font-size: clamp(2.15rem, 10vw, 3rem); }
+  body.page-empresa .empresa-cultura .container { grid-template-columns: 1fr; gap: 28px; }
 }
