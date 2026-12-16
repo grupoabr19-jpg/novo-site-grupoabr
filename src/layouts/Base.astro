@@ -8,15 +8,15 @@ const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 const pageClass = `page-${Astro.url.pathname.replace(/^\//, '').replace(/\/$/, '').replace(/[^a-z0-9]+/gi, '-') || 'home'}`;
 const wa = whatsappLink({interest:'produtos e soluções em aço',page:Astro.url.pathname,position:'botão flutuante',code:'SITE-FLOAT-GERAL'});
 const whatsappDepartments = [
-  { name: 'Vendas', display: '(35) 99770-9232', number: '5535997709232', code: 'SITE-FLOAT-VENDAS' },
-  { name: 'Financeiro', display: '(35) 99745-5734', number: '5535997455734', code: 'SITE-FLOAT-FINANCEIRO' },
-  { name: 'RH', display: '(35) 99770-9319', number: '5535997709319', code: 'SITE-FLOAT-RH' },
+  { name: 'Vendas', context: 'Produtos, preços e cotações', number: '5535997709232', code: 'SITE-FLOAT-VENDAS' },
+  { name: 'Pedidos', context: 'Acompanhamento de pedidos', number: '5535997709232', code: 'SITE-FLOAT-PEDIDOS' },
+  { name: 'Financeiro', context: 'Boletos, pagamentos e documentos', number: '5535997709232', code: 'SITE-FLOAT-FINANCEIRO' },
   { name: 'Expedição', display: '(35) 99835-0162', number: '5535998350162', code: 'SITE-FLOAT-EXPEDICAO' },
   { name: 'Logística', display: '(35) 9700-0136', number: '553597000136', code: 'SITE-FLOAT-LOGISTICA' },
   { name: 'Compras', display: '(35) 9807-8686', number: '553598078686', code: 'SITE-FLOAT-COMPRAS' }
 ].map(department => ({
   ...department,
-  href: departmentWhatsappLink({ number: department.number, department: department.name, page: Astro.url.pathname, code: department.code })
+  href: departmentWhatsappLink({ number: '5535997709232', department: department.code === 'SITE-FLOAT-EXPEDICAO' ? 'Elogios ou sugestão de melhorias' : department.code === 'SITE-FLOAT-LOGISTICA' ? 'Outros assuntos' : department.name, page: Astro.url.pathname, code: department.code })
 }));
 const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:site.name,url:site.domain,email:site.email,telephone:site.phoneDisplay,address:{'@type':'PostalAddress',streetAddress:'Rua João Simões de Carvalho, 201-A, Bloco B',addressLocality:'Cambuí',addressRegion:'MG',postalCode:site.postalCode,addressCountry:'BR'} };
 ---
@@ -107,10 +107,10 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
       <strong>Com quem deseja falar?</strong>
     </div>
     <div class="whatsapp-departments-list" role="menu">
-      {whatsappDepartments.map(department => (
+      {whatsappDepartments.slice(0, 5).map((department, index) => (
         <a href={department.href} target="_blank" rel="noopener" role="menuitem" aria-label={`Falar com ${department.name} pelo WhatsApp`}>
           <span class="whatsapp-department-icon"><Icon name="whatsapp" size={18} brand /></span>
-          <span class="whatsapp-department-copy"><strong>{department.name}</strong><small>{department.display}</small></span>
+          <span class="whatsapp-department-copy"><strong>{index + 1} - {index === 0 ? 'Vendas' : index === 1 ? 'Pedidos' : index === 2 ? 'Financeiro' : index === 3 ? 'Elogios ou sugestão de melhorias' : 'Outros assuntos'}</strong><small>{index === 0 ? 'Produtos, preços e cotações' : index === 1 ? 'Acompanhamento de pedidos' : index === 2 ? 'Boletos, pagamentos e documentos' : index === 3 ? 'Queremos ouvir você' : 'Direcionaremos sua mensagem'}</small></span>
           <Icon name="chevron-right" size={17} />
         </a>
       ))}

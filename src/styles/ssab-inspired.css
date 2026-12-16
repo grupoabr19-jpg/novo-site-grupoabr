@@ -1433,7 +1433,7 @@ footer {
   position: absolute;
   right: 0;
   bottom: calc(100% + 12px);
-  width: 320px;
+  width: min(380px, calc(100vw - 28px));
   overflow: hidden;
   border: 2px solid var(--navy);
   border-radius: 16px;
