@@ -44,6 +44,7 @@ export const products: Product[] = [
   { slug:'slitamento-e-corte', family:'Serviços', title:'Slitamento e corte', eyebrow:'Transformação de aço plano', intro:'Preparação de bobinas, fitas, chapas e blanks nas dimensões necessárias ao processo seguinte.', description:'O Grupo ABR realiza slitamento e corte. Para avaliar a viabilidade, informe material, espessura, largura de entrada e saída, dimensões, tolerâncias e volume.', applications:['Adequação de matéria-prima','Preparação para perfilação','Corte de chapas e blanks','Abastecimento industrial'], benefits:['Material preparado para a próxima etapa','Aproveitamento orientado pela especificação','Atendimento técnico-comercial'], options:['Slitamento longitudinal','Corte de chapas','Blanks conforme análise'], quote:'slitamento e corte de aço', related:['bobina-slitada','chapas-de-aco'], note:common }
 ];
 
+const discontinuedProductSlugs = new Set(['trelica']);
 const originalProductContent: Record<string, Partial<Product>> = {
   'telhas-pir': {
     image: '/images/works/telhas-termo.png',
@@ -178,6 +179,7 @@ const originalProductContent: Record<string, Partial<Product>> = {
   }
 };
 
+products.splice(0, products.length, ...products.filter((product) => !discontinuedProductSlugs.has(product.slug)));
 products.forEach((product) => Object.assign(product, originalProductContent[product.slug]));
 
 // Apenas imagens identificadas como pertencentes ao produto devem aparecer no hero.
@@ -204,6 +206,6 @@ export const families = [
   ['Tubos e Metalons','/produtos/tubos-e-metalons/','Seções redondas, quadradas, elípticas, retangulares e oblongas.','circle'],
   ['Vergalhão','/produtos/vergalhao/','Vergalhões CA-50 e CA-60 para concreto armado.','ruler'],
   ['Viga W e I','/produtos/viga-w-e-i/','Perfis para estruturas metálicas e obras de diferentes portes.','frame']
-];
+].filter((family) => family[1] !== '/produtos/trelica/');
 
 export const articles: BlogArticle[] = blogArticles;
