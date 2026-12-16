@@ -219,4 +219,17 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
 <script>
   if(location.pathname==='/empresa/'||location.pathname==='/empresa'){const art=document.querySelector<HTMLElement>('.industrial-art');if(art){const video=document.createElement('div');video.className='institutional-video';video.innerHTML='<iframe src="https://www.youtube.com/embed/OZMYY4WcHbk?start=3&rel=0" title="Vídeo institucional do Grupo ABR" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';art.replaceWith(video);}}
 </script>
+<script is:inline>
+  const removeTitlePeriods = (root = document) => {
+    root.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((heading) => {
+      heading.childNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\.\s*$/, '');
+      });
+    });
+  };
+  removeTitlePeriods();
+  new MutationObserver((mutations) => mutations.forEach((mutation) => mutation.addedNodes.forEach((node) => {
+    if (node.nodeType === Node.ELEMENT_NODE) removeTitlePeriods(node);
+  }))).observe(document.body, { childList: true, subtree: true });
+</script>
 </body></html>
