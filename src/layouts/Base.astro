@@ -234,6 +234,8 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
   }))).observe(document.body, { childList: true, subtree: true });
 </script>
 <script is:inline>
+  document.querySelectorAll('img[src="/images/units/cambui.webp"]').forEach((image) => { image.setAttribute('src', '/images/units/cambui.webp.png'); });
+  document.querySelectorAll('[style*="/images/units/cambui.webp"]').forEach((slide) => { slide.style.setProperty('--hero-image', "url('/images/units/cambui.webp.png')"); });
   if (location.pathname === '/empresa/' || location.pathname === '/empresa') {
     const institutionalVideo = document.querySelector<HTMLIFrameElement>('.institutional-video iframe');
     if (institutionalVideo) institutionalVideo.src = 'https://www.youtube.com/embed/XMDjKV_oANc?rel=0';

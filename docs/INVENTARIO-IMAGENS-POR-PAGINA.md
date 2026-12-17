@@ -6,7 +6,7 @@ Documento para substituir o acervo visual sem alterar os caminhos usados pelo si
 
 | Uso | Arquivo atual | Medida encontrada | Medida recomendada |
 |---|---|---:|---:|
-| Hero 1 / slide principal | `/images/units/cambui.webp` |  não lida pelo utilitário | 1920 × 900 px |
+| Hero 1 / slide principal | `/images/units/cambui.webp.png` | 1200 × 800 px | 1920 × 900 px para uso como hero; 1200 × 800 px para unidade |
 | Hero 2 / telhas | `/images/works/coberturas-industriais.png` | 2000 × 2000 px | 1920 × 900 px |
 | Hero 3 / aços longos | `/images/works/vigas-w-i.png` | 2000 × 2000 px | 1920 × 900 px |
 | Hero 4 / aços planos | `/images/works/perfil-simples-enrijecido.png` | 2000 × 2000 px | 1920 × 900 px |
@@ -23,7 +23,7 @@ Logos atualmente referenciados com espaços no nome e que precisam ser conferido
 | Uso | Arquivo atual | Medida encontrada | Medida recomendada |
 |---|---|---:|---:|
 | Hero institucional | `/images/heroes/empresa-aerea.webp` | não lida pelo utilitário | 1920 × 900 px |
-| Unidades — Cambuí | `/images/units/cambui.webp` | não lida pelo utilitário | 1200 × 800 px |
+| Unidades — Cambuí | `/images/units/cambui.webp.png` | 1200 × 800 px | 1200 × 800 px |
 | Unidades — Pinheiral | `/images/units/pinheiral.webp` | não lida pelo utilitário | 1200 × 800 px |
 | Vídeo institucional | YouTube `XMDjKV_oANc` | — | não é imagem |
 

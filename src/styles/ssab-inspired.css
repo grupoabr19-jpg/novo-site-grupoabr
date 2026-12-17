@@ -330,7 +330,7 @@ body {
 
 .page-hero {
   background-color: #f4f6fa;
-  background-image: linear-gradient(90deg, rgba(244, 246, 250, .98), rgba(244, 246, 250, .78)), url('/images/units/cambui.webp');
+  background-image: linear-gradient(90deg, rgba(244, 246, 250, .98), rgba(244, 246, 250, .78)), url('/images/units/cambui.webp.png');
   background-position: center, right center;
   background-size: cover, auto 100%;
 }
