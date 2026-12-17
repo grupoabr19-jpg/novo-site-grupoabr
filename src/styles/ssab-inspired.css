@@ -1634,10 +1634,10 @@ footer {
   .timeline::before { display: none; }
   .timeline-line { display: none; }
   .timeline-item,
-  .timeline-item:nth-of-type(even) { display: block; min-height: 0; margin: 0 0 22px; padding: 0; }
-  .timeline-marker { top: 20px; left: 20px; width: 44px; height: 44px; border-width: 4px; }
+  .timeline-item:nth-of-type(even) { position: relative !important; display: block !important; min-height: 0 !important; margin: 0 0 18px !important; padding: 0 !important; }
+  .timeline-marker { position: absolute !important; top: 18px !important; left: 18px !important; width: 44px !important; height: 44px !important; border-width: 4px !important; }
   .timeline-card,
-  .timeline-item:nth-of-type(even) .timeline-card { position: relative; inset: auto; width: 100%; height: auto; min-height: 0; padding: 22px 20px 22px 82px; }
+  .timeline-item:nth-of-type(even) .timeline-card { position: relative !important; inset: auto !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; width: 100% !important; height: auto !important; min-height: 80px !important; padding: 22px 20px 22px 82px !important; }
   .timeline-card strong { margin-bottom: 8px; font-size: 1rem; }
   .timeline-card p { font-size: .86rem; }
   .empresa-quem-somos .split { grid-template-columns: 1fr; gap: 28px; }
