@@ -1609,6 +1609,15 @@ footer {
   }
 }
 
+@media (max-width: 900px) {
+  .history-section > .container > .title { margin-bottom: 28px; }
+  .timeline { display: block; position: relative; overflow: visible; padding: 14px 0 0; margin: 0; }
+  .timeline::before, .timeline-line { display: none; }
+  .timeline-item, .timeline-item:nth-of-type(even) { position: relative !important; display: block !important; min-height: 0 !important; margin: 0 0 18px !important; padding: 0 !important; }
+  .timeline-marker { position: absolute !important; top: 18px !important; left: 18px !important; width: 44px !important; height: 44px !important; border-width: 4px !important; }
+  .timeline-card, .timeline-item:nth-of-type(even) .timeline-card { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; min-height: 80px !important; padding: 22px 20px 22px 82px !important; }
+}
+
 /* Composição mobile: blocos empilhados, leitura contínua e sem espaços artificiais. */
 @media (max-width: 600px) {
   .container { width: min(100% - 32px, 680px); }
