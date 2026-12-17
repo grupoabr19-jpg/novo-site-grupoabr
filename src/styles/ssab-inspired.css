@@ -1640,7 +1640,12 @@ footer {
   .timeline-item:nth-of-type(even) .timeline-card { position: relative; inset: auto; width: 100%; height: auto; min-height: 0; padding: 20px; }
   .timeline-card strong { margin-bottom: 8px; font-size: 1rem; }
   .timeline-card p { font-size: .86rem; }
-  .empresa-quem-somos .split { gap: 28px; }
+  .empresa-quem-somos .split { grid-template-columns: 1fr; gap: 28px; }
+  body.page-empresa .empresa-missao-grid,
+  body.page-empresa .empresa-cultura-principios,
+  body.page-empresa .empresa-pilares { grid-template-columns: 1fr; }
+  body.page-empresa .empresa-missao-grid { gap: 28px; }
+  body.page-empresa .empresa-cultura-principios { gap: 20px; }
   .empresa-quem-somos .institutional-video { height: auto; aspect-ratio: 16 / 9; }
   .empresa-quem-somos .institutional-video iframe { height: 100%; aspect-ratio: 16 / 9; }
   .institutional-video, .institutional-video iframe { min-height: 0; }
