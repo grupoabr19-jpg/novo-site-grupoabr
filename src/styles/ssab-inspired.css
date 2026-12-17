@@ -1609,6 +1609,48 @@ footer {
   }
 }
 
+/* Composição mobile: blocos empilhados, leitura contínua e sem espaços artificiais. */
+@media (max-width: 600px) {
+  .container { width: min(100% - 32px, 680px); }
+  .section { padding-block: 52px; }
+  .page-hero { padding: 54px 0 48px; min-height: auto; }
+  .page-hero .display { font-size: clamp(2.35rem, 11vw, 3.5rem); line-height: 1; }
+  .page-hero .lead { font-size: 1rem; }
+  .partner-hero { padding: 52px 0 46px; }
+  .partner-hero .display { font-size: clamp(2.5rem, 12vw, 3.8rem); }
+  .partner-hero-card { margin-top: 22px; }
+  .product-hero-grid { gap: 28px; }
+  .product-hero-photo { height: min(64vw, 320px); }
+  .home-catalog .grid { gap: 12px; }
+  .family { min-height: 210px; padding: 24px; }
+  .family h2, .family h3 { margin-top: 30px; font-size: 1.25rem; }
+  .catalog-specialist-card, .catalog-representative-card { min-height: 190px; padding: 24px; }
+  .partner-stats { gap: 20px; margin-top: 34px; }
+  .partner-benefits { gap: 14px; }
+  .partner-benefits article { padding: 22px; }
+  .partner-culture { gap: 12px; }
+  .history-section > .container > .title { margin-bottom: 28px; }
+  .timeline { display: block; position: relative; overflow: visible; padding: 14px 0 0 56px; margin: 0; }
+  .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 23px; width: 3px; background: var(--orange); }
+  .timeline-line { display: none; }
+  .timeline-item,
+  .timeline-item:nth-of-type(even) { display: block; min-height: 0; margin: 0 0 22px; padding: 0; }
+  .timeline-marker { top: 22px; left: -33px; width: 46px; height: 46px; border-width: 5px; }
+  .timeline-card,
+  .timeline-item:nth-of-type(even) .timeline-card { position: relative; inset: auto; width: 100%; height: auto; min-height: 0; padding: 20px; }
+  .timeline-card strong { margin-bottom: 8px; font-size: 1rem; }
+  .timeline-card p { font-size: .86rem; }
+  .empresa-quem-somos .split { gap: 28px; }
+  .empresa-quem-somos .institutional-video { height: auto; aspect-ratio: 16 / 9; }
+  .empresa-quem-somos .institutional-video iframe { height: 100%; aspect-ratio: 16 / 9; }
+  .institutional-video, .institutional-video iframe { min-height: 0; }
+  .topbar-channels { justify-content: flex-end; }
+  .nav-wrap nav { width: 100%; }
+  #main-nav { top: 108px; padding: 16px; }
+  #main-nav > a, #main-nav summary { padding: 14px 4px; }
+  #main-nav .mega a { padding: 10px 4px; }
+}
+
 /* Títulos de blocos: escala editorial compacta e consistente em todas as páginas. */
 main .section h2.title,
 main .section-heading h2.title,
