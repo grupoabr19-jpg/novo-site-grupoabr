@@ -2062,3 +2062,14 @@ footer .footer-bottom { color: #bfcbe4; }
   .job-tags { justify-content: flex-start; }
   .career-form .full { grid-column: auto; }
 }
+
+/* Última regra mobile da linha do tempo: sobrescreve o layout horizontal legado. */
+@media (max-width: 900px) {
+  .history-section .timeline { display: block !important; overflow: visible !important; grid-template-columns: none !important; padding: 14px 0 0 !important; margin: 0 !important; }
+  .history-section .timeline-line { display: none !important; }
+  .history-section .timeline-item,
+  .history-section .timeline-item:nth-of-type(even) { display: block !important; position: relative !important; min-height: 0 !important; width: 100% !important; margin: 0 0 18px !important; padding: 0 !important; }
+  .history-section .timeline-marker { position: absolute !important; top: 18px !important; left: 18px !important; }
+  .history-section .timeline-card,
+  .history-section .timeline-item:nth-of-type(even) .timeline-card { position: relative !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; min-height: 80px !important; padding: 22px 20px 22px 82px !important; }
+}
