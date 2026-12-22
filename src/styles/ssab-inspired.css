@@ -1218,12 +1218,6 @@ body {
   box-shadow: inset 0 5px 0 var(--orange), 0 16px 34px rgba(20, 39, 88, .24);
 }
 
-.catalog-representative-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:270px; padding:34px; color:#fff; background:var(--orange); text-align:center; box-shadow:inset 0 5px 0 var(--blue); transition:transform .24s ease, box-shadow .24s ease, background-color .24s ease; }
-.catalog-representative-card small { color:#17326f; font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-.catalog-representative-card strong { max-width:190px; font-size:1.22rem; line-height:1.35; }
-.catalog-representative-card > span { display:inline-flex; align-items:center; gap:7px; margin-top:12px; color:#fff; font-size:.86rem; font-weight:700; }
-.catalog-representative-card:hover, .catalog-representative-card:focus-visible { position:relative; z-index:2; color:#fff; background:#ff9a16; transform:translateY(-5px); box-shadow:inset 0 5px 0 var(--blue), 0 16px 34px rgba(20,39,88,.24); }
-
 .home-contact-cta .split {
   align-items: center;
 }
@@ -1637,7 +1631,7 @@ footer {
   .home-catalog .grid { gap: 12px; }
   .family { min-height: 210px; padding: 24px; }
   .family h2, .family h3 { margin-top: 30px; font-size: 1.25rem; }
-  .catalog-specialist-card, .catalog-representative-card { min-height: 190px; padding: 24px; }
+  .catalog-specialist-card { min-height: 190px; padding: 24px; }
   .partner-stats { gap: 20px; margin-top: 34px; }
   .partner-benefits { gap: 14px; }
   .partner-benefits article { padding: 22px; }
@@ -1739,7 +1733,7 @@ footer .footer-bottom { color: #bfcbe4; }
   .product-hero-grid { grid-template-columns: 1fr; }
   .product-hero-photo { height: min(58vw, 420px); }
   .home-catalog .grid { grid-template-columns: repeat(2, 1fr); }
-  .catalog-specialist-card, .catalog-representative-card { min-height: 220px; }
+  .catalog-specialist-card { min-height: 220px; }
   .slider-ui { right: 24px; }
   .slide {
     background-image:
