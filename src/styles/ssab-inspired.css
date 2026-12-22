@@ -304,6 +304,10 @@ body {
   text-wrap: balance;
 }
 
+.hero .display > span {
+  display: block;
+}
+
 .hero {
   background: #fff;
   color: var(--navy);
