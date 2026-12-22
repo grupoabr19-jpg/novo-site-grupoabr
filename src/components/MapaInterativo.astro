@@ -11,9 +11,9 @@ const mapaVendas = {"totalToneladas":null,"toneladasPorUF":{"MG":null,"SP":null,
 <button class="screen" id="expand" aria-label="Ver em tela cheia" title="Ver em tela cheia" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="corners" d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></svg></button>
 <div class="copy">
 <h1 id="titulo">Onde nosso <br><em>aço</em> chega.</h1>
-<p class="summary">Atendemos <strong>10 estados</strong> e o <strong>Distrito Federal</strong> nas regiões Centro-Oeste, Sudeste e Sul.</p>
-<div id="sales" aria-live="polite" aria-atomic="true"><div id="detail" hidden><div id="nameUF"></div><strong id="localTotal"></strong><div id="localUnit"></div></div></div>
-<p class="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3L21 12L14 13L18 20L15 22L11 15L7 20Z"/></svg><span class="mouse">Passe o mouse sobre o mapa para ver as vendas.</span><span class="touch">Toque no mapa para ver as vendas.</span></p>
+<p class="summary">Atuamos em mais de <strong>10 estados</strong>, com presença mais forte em <strong>Minas Gerais, São Paulo, Paraná, Rio de Janeiro e Santa Catarina</strong>. Já distribuímos <strong>milhões de toneladas de aço</strong>.</p>
+<div id="sales" aria-live="polite" aria-atomic="true"><div id="detail" hidden><div id="nameUF"></div></div></div>
+<p class="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3L21 12L14 13L18 20L15 22L11 15L7 20Z"/></svg><span class="mouse">Passe o mouse sobre o mapa para ver o nome do estado.</span><span class="touch">Toque no mapa para ver o nome do estado.</span></p>
 </div>
 <div class="mapbox" id="box">
 <svg class="map" viewBox="57 0 722 710" id="map" role="group" aria-label="Mapa do Brasil com as áreas de atuação do Grupo ABR em laranja.">
@@ -93,7 +93,7 @@ for(const [uf,d] of Object.entries(contours)){
 function show(uf){
  if(current===uf)return;
  current=uf;$('lift').replaceChildren();$('detail').hidden=true;
- for(const id of ['nameUF','localTotal','localUnit'])$(id).textContent='';
+ $('nameUF').textContent='';
  for(const key in labels){labels[key].style.visibility='';pieces[key].style.fill=''}
  if(!uf)return;
  const [name,x,y,,px,py]=places[uf];
@@ -103,12 +103,7 @@ function show(uf){
  else{
   svg('circle',{cx:px,cy:py,r:4,fill:'#fff'},hot)
  }
- const v=values[uf];
- if(!valid(v))return;
- const [amount,unit,verb]=format(v);
  $('nameUF').textContent=name;
- $('localTotal').textContent=amount;
- $('localUnit').textContent=unit+' '+verb+' em 18 anos';
  $('detail').hidden=false;
  if(!reduced.matches)$('detail').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:140,easing:'ease-out'});
 }

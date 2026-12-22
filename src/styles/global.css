@@ -75,7 +75,7 @@ body.page-empresa .empresa-hero {
   padding: clamp(78px, 10vw, 132px) 0 clamp(86px, 10vw, 128px);
   background-color: #142758;
   background-image:
-    linear-gradient(90deg, rgba(20, 39, 88, .98) 0%, rgba(20, 39, 88, .92) 38%, rgba(20, 39, 88, .42) 69%, rgba(20, 39, 88, .12) 100%),
+    linear-gradient(90deg, rgba(20, 39, 88, .98) 0%, rgba(20, 39, 88, .98) 82%, rgba(20, 39, 88, .88) 95%, rgba(20, 39, 88, .45) 100%),
     url('/images/heroes/empresa-aerea.webp');
   background-position: center, right center;
   background-size: cover, auto 100%;
