@@ -1,174 +1,142 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const applicationUrl = 'https://forms.gle/2Fyhtk5t3TcoLKh69';
 ---
-<Base title="Trabalhe conosco" description="Conheça oportunidades profissionais no Grupo ABR e envie seu currículo para o nosso time de Recursos Humanos.">
+<Base title="Trabalhe conosco" description="Conheça a cultura do Grupo ABR e envie seu currículo pelo nosso formulário de oportunidades.">
   <header class="careers-hero">
     <div class="container careers-hero-grid">
       <div>
         <span class="eyebrow">Carreiras no Grupo ABR</span>
-        <h1>Gente que transforma trabalho em parceria.</h1>
-        <p>Construímos relações próximas, responsáveis e orientadas a resultado. Se você quer crescer com um grupo que move aço, indústria e desenvolvimento, conheça nossas oportunidades.</p>
-        <div class="actions"><a class="button" href="#vagas">Ver vagas abertas</a><a class="button outline" href="#candidatura">Cadastrar currículo</a></div>
+        <h1>Construir resultados. Crescer em equipe.</h1>
+        <p>Estamos formando um time que entrega certo, aprende com método e coloca o cliente no centro. Aqui, fazer bem também significa cuidar das pessoas e assumir responsabilidades.</p>
+        <div class="actions">
+          <a class="button" href="#cultura">Conheça nossa cultura</a>
+          <a class="button outline" href={applicationUrl} target="_blank" rel="noopener noreferrer">Enviar currículo</a>
+        </div>
       </div>
-      <aside class="careers-hero-note" aria-label="Nosso jeito de trabalhar"><strong>Nosso jeito de trabalhar</strong><p>Proximidade para colaborar. Responsabilidade para entregar. Vontade de evoluir todos os dias.</p></aside>
+      <aside class="careers-hero-note" aria-label="Nosso jeito de trabalhar">
+        <strong>Nossa ambição</strong>
+        <p>Ser a primeira escolha de quem compra aço.</p>
+      </aside>
     </div>
   </header>
 
-  <section class="section careers-intro"><div class="container">
-    <div class="careers-heading"><div><span class="eyebrow">Faça parte</span><h2>Seu próximo passo pode começar aqui.</h2></div><p>Valorizamos pessoas que escutam, aprendem, assumem responsabilidades e trabalham em conjunto. Nosso processo busca aproximar cada oportunidade das experiências e objetivos de quem se candidata.</p></div>
-    <div class="careers-values">
-      <article><span>01</span><h3>Trabalho próximo</h3><p>Troca aberta entre equipes, clientes e parceiros para resolver com agilidade.</p></article>
-      <article><span>02</span><h3>Evolução contínua</h3><p>Curiosidade para aprender, melhorar processos e construir novas possibilidades.</p></article>
-      <article><span>03</span><h3>Responsabilidade</h3><p>Cuidado com pessoas, informações, segurança e qualidade em cada entrega.</p></article>
-    </div>
-  </div></section>
+  <main id="conteudo">
+    <section class="section careers-intro" id="cultura">
+      <div class="container">
+        <div class="careers-heading">
+          <div>
+            <span class="eyebrow">Nossa cultura</span>
+            <h2>Resultado com gestão e cuidado com pessoas.</h2>
+          </div>
+          <p>Nossa cultura orienta decisões, metas e comportamentos. Atuamos com agilidade e disciplina, buscamos melhorar com método e assumimos juntos o resultado até a entrega ao cliente.</p>
+        </div>
+        <div class="careers-mvv" aria-label="Missão, visão e arquétipo cultural">
+          <article>
+            <span class="eyebrow">Missão</span>
+            <h3>Ser a primeira escolha de quem compra aço.</h3>
+            <p>Conquistar a preferência dos clientes pela qualidade, agilidade, confiabilidade e atendimento, sempre com rentabilidade.</p>
+          </article>
+          <article>
+            <span class="eyebrow">Visão</span>
+            <h3>Construir uma empresa forte e duradoura.</h3>
+            <p>Gerar resultados consistentes, gestão eficiente e pessoas valorizadas para sustentar a continuidade do negócio.</p>
+          </article>
+          <aside>
+            <strong>Arquétipo cultural</strong>
+            <p>Resultado → Gestão → Cuidado com Pessoas</p>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-  <section class="section careers-process"><div class="container">
-    <span class="eyebrow">Como funciona</span><h2>Um processo simples e transparente.</h2>
-    <ol>
-      <li><strong>Escolha</strong><span>Encontre uma vaga compatível ou entre para o banco de talentos.</span></li>
-      <li><strong>Candidate-se</strong><span>Preencha seus dados e envie o currículo em poucos minutos.</span></li>
-      <li><strong>Análise do RH</strong><span>O time avalia o perfil conforme os requisitos e o momento da vaga.</span></li>
-      <li><strong>Próximas etapas</strong><span>Perfis selecionados recebem contato pelos dados informados.</span></li>
-    </ol>
-  </div></section>
+    <section class="section careers-process">
+      <div class="container">
+        <span class="eyebrow">Nossos valores</span>
+        <h2>Como decidimos, trabalhamos e crescemos.</h2>
+        <div class="careers-values careers-values-five">
+          <article>
+            <span>01</span>
+            <h3>Fazer bem, fazer rápido e fazer todos os dias.</h3>
+            <p>Cumprimos o prazo combinado com qualidade desde a primeira vez, mantendo ritmo e medindo resultados todos os dias.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Inconformados com o erro, evoluímos com método.</h3>
+            <p>Buscamos a causa raiz, registramos o jeito certo de fazer e tratamos reclamações como oportunidades de melhoria.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Assumimos o resultado, crescemos juntos.</h3>
+            <p>Respondemos do pedido à entrega, alinhamos as áreas e reconhecemos quem faz a diferença pelo compromisso com o cliente.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>O cliente no centro, nossa palavra cumprida.</h3>
+            <p>Cumprimos prazo, especificação e condição. Quando algo muda, avisamos antes e apresentamos uma solução.</p>
+          </article>
+          <article>
+            <span>05</span>
+            <h3>Agimos como donos, cada real importa.</h3>
+            <p>Decidimos olhando custo, margem e prazo, combatemos desperdícios e cuidamos de máquinas, estoques e recursos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  <section class="section careers-jobs" id="vagas"><div class="container">
-    <div class="careers-heading"><div><span class="eyebrow">Oportunidades</span><h2>Vagas abertas</h2></div><p>As oportunidades são atualizadas pelo time de Recursos Humanos. Se nenhuma vaga combinar com você agora, envie o currículo para o banco de talentos.</p></div>
-    <div class="jobs-status" id="jobs-status" role="status">Carregando oportunidades...</div><div class="jobs-list" id="jobs-list"></div>
-  </div></section>
+    <section class="section careers-intro careers-people">
+      <div class="container">
+        <div class="careers-heading">
+          <div>
+            <span class="eyebrow">Valorização de pessoas</span>
+            <h2>Nossas crenças fortes orientam o comportamento.</h2>
+          </div>
+          <p>Confiamos na palavra, na execução disciplinada e no vínculo entre trabalho bem-feito e confiança do cliente. Pessoas valorizadas ajudam a construir uma empresa forte e duradoura.</p>
+        </div>
+        <div class="careers-principles" aria-label="Princípios de convivência">
+          <p><strong>Palavra e compromisso:</strong> nossa palavra vale mais do que qualquer contrato assinado.</p>
+          <p><strong>Resiliência:</strong> fazemos acontecer mesmo quando o cenário é adverso.</p>
+          <p><strong>Confiança do cliente:</strong> todo trabalho bem-feito termina em um cliente que confia e volta.</p>
+          <p><strong>Disciplina e evolução:</strong> somos forjados na disciplina e usamos tecnologia e processos para avançar.</p>
+        </div>
+      </div>
+    </section>
 
-  <section class="section careers-application" id="candidatura"><div class="container application-grid">
-    <div class="application-copy"><span class="eyebrow">Candidatura</span><h2>Envie seu currículo.</h2><p>Preencha os dados abaixo. A data e a origem do envio serão registradas automaticamente, e o arquivo será identificado para facilitar a análise do RH.</p><div class="application-security"><strong>Seus dados merecem cuidado.</strong><span>O currículo será armazenado em ambiente restrito ao processo de recrutamento.</span></div></div>
-    <form class="career-form" id="career-form" enctype="multipart/form-data" novalidate>
-      <div class="form-field full"><label for="vagaId">Vaga de interesse</label><select id="vagaId" name="vagaId" required><option value="banco-de-talentos">Banco de talentos</option></select><input type="hidden" name="vagaTitulo" id="vagaTitulo" value="Banco de talentos"></div>
-      <div class="form-field"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" minlength="3" maxlength="120" required></div>
-      <div class="form-field"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="(35) 99999-9999" required></div>
-      <div class="form-field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160"></div>
-      <div class="form-field"><label for="cidade">Cidade / UF</label><input id="cidade" name="cidade" autocomplete="address-level2" maxlength="100"></div>
-      <div class="form-field full file-field"><label for="curriculo">Currículo</label><input id="curriculo" name="curriculo" type="file" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.webp" required><small>PDF, Word, texto ou imagem. Tamanho máximo: 5 MB.</small></div>
-      <div class="honeypot" aria-hidden="true"><label for="website">Não preencha</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <label class="consent full"><input type="checkbox" name="consentimento" value="sim" required><span>Autorizo o uso dos dados enviados para recrutamento e seleção, conforme a <a href="/politica-de-privacidade/" target="_blank">Política de Privacidade</a>.</span></label>
-      <button class="button full" type="submit">Enviar candidatura</button><div class="form-status full" id="form-status" aria-live="polite"></div>
-    </form>
-  </div></section>
+    <section class="section careers-faq">
+      <div class="container">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Antes de se candidatar</h2>
+        <div class="faq-grid">
+          <details>
+            <summary>Como faço para enviar meu currículo?</summary>
+            <p>Utilize o botão “Enviar currículo” desta página. Você será direcionado ao formulário externo com os dados necessários para a candidatura.</p>
+          </details>
+          <details>
+            <summary>Preciso escolher uma vaga específica?</summary>
+            <p>Siga as orientações do formulário. Caso não haja uma vaga compatível, utilize o canal disponível para manifestar seu interesse e cadastrar seu perfil.</p>
+          </details>
+          <details>
+            <summary>Quando saberei se fui selecionado?</summary>
+            <p>Os perfis compatíveis com as oportunidades poderão ser contatados pelos dados informados no formulário. Os prazos podem variar conforme o andamento de cada processo.</p>
+          </details>
+          <details>
+            <summary>Existe cobrança para participar?</summary>
+            <p>Não. O Grupo ABR não cobra qualquer valor para receber currículos ou conduzir processos seletivos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
-  <section class="section careers-faq"><div class="container">
-    <span class="eyebrow">Dúvidas frequentes</span><h2>Antes de se candidatar</h2>
-    <div class="faq-grid">
-      <details><summary>Posso enviar currículo sem escolher uma vaga?</summary><p>Sim. Selecione “Banco de talentos”. O RH poderá consultar seu perfil em oportunidades futuras.</p></details>
-      <details><summary>Como saberei se fui selecionado?</summary><p>Quando houver compatibilidade com uma oportunidade, o time entrará em contato pelo telefone ou e-mail informado.</p></details>
-      <details><summary>Existe cobrança para participar?</summary><p>Não. O Grupo ABR não cobra qualquer valor para receber currículos ou conduzir processos seletivos.</p></details>
-      <details><summary>Quais informações devo enviar?</summary><p>Inclua apenas dados profissionais pertinentes. Evite documentos pessoais, dados bancários ou informações sensíveis desnecessárias.</p></details>
-    </div>
-  </div></section>
+    <section class="careers-cta" aria-labelledby="careers-cta-title">
+      <div class="container careers-cta-inner">
+        <div>
+          <span class="eyebrow">Seu próximo passo</span>
+          <h2 id="careers-cta-title">Quer construir sua trajetória com a gente?</h2>
+          <p>Preencha o formulário externo e conte mais sobre sua experiência, interesses e disponibilidade.</p>
+        </div>
+        <a class="button" href={applicationUrl} target="_blank" rel="noopener noreferrer">Enviar currículo</a>
+      </div>
+    </section>
+  </main>
 </Base>
-
-<script>
-  interface Job {
-    id: string;
-    title: string;
-    location: string;
-    area?: string;
-    type?: string;
-    summary?: string;
-    requirements?: string[];
-    responsibilities?: string[];
-    benefits?: string[];
-  }
-
-  interface JobsResponse {
-    jobs?: Job[];
-  }
-
-  interface ApplyResponse {
-    csrf?: string;
-    protocol?: string;
-    error?: string;
-  }
-
-  function getElement<T extends Element>(selector: string, root: ParentNode = document): T {
-    const element = root.querySelector<T>(selector);
-    if (!element) throw new Error(`Elemento não encontrado: ${selector}`);
-    return element;
-  }
-
-  function trackEvent(name: string, params: Record<string, unknown> = {}): void {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: name, page_path: location.pathname, ...params });
-    window.gtag?.('event', name, params);
-  }
-
-  const api = '/api.php';
-  const jobsList = getElement<HTMLDivElement>('#jobs-list');
-  const jobsStatus = getElement<HTMLDivElement>('#jobs-status');
-  const select = getElement<HTMLSelectElement>('#vagaId');
-  const titleInput = getElement<HTMLInputElement>('#vagaTitulo');
-  const form = getElement<HTMLFormElement>('#career-form');
-  const formStatus = getElement<HTMLDivElement>('#form-status');
-  let csrfToken = '';
-  const escapeHtml = (value: unknown): string => String(value || '').replace(/[&<>'"]/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    "'": '&#39;',
-    '"': '&quot;',
-  }[char] || char));
-  const renderList = (title: string, values?: string[]): string => values?.length
-    ? `<div><h4>${title}</h4><ul>${values.map(value => `<li>${escapeHtml(value)}</li>`).join('')}</ul></div>`
-    : '';
-  function chooseJob(id: string, title: string): void {
-    select.value = id;
-    titleInput.value = title;
-    getElement<HTMLElement>('#candidatura').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => getElement<HTMLInputElement>('#nome').focus(), 550);
-  }
-  async function loadJobs() {
-    try {
-      const response = await fetch(`${api}?action=jobs`, { headers: { Accept: 'application/json' } }); if (!response.ok) throw new Error('service unavailable');
-      const { jobs = [] } = await response.json() as JobsResponse;
-      if (!jobs.length) { jobsStatus.textContent = 'Não há vagas publicadas neste momento. Nosso banco de talentos continua aberto.'; return; }
-      jobsStatus.hidden = true;
-      jobs.forEach(job => {
-        const option = document.createElement('option'); option.value = job.id; option.textContent = `${job.title} — ${job.location}`; select.append(option);
-        const article = document.createElement('article'); article.className = 'job-card';
-        article.innerHTML = `<div class="job-card-head"><div><span>${escapeHtml(job.area || 'Grupo ABR')}</span><h3>${escapeHtml(job.title)}</h3></div><div class="job-tags"><span>${escapeHtml(job.location)}</span>${job.type ? `<span>${escapeHtml(job.type)}</span>` : ''}</div></div><p>${escapeHtml(job.summary)}</p><details><summary>Ver detalhes da vaga</summary><div class="job-details">${renderList('Requisitos',job.requirements)}${renderList('Responsabilidades',job.responsibilities)}${renderList('Informações e benefícios',job.benefits)}</div></details><button class="button job-apply" type="button">Candidatar-se</button>`;
-        getElement<HTMLButtonElement>('.job-apply', article).addEventListener('click', () => chooseJob(job.id, job.title)); jobsList.append(article);
-      });
-    } catch { jobsStatus.textContent = 'As vagas não puderam ser carregadas agora. Você ainda pode se cadastrar no banco de talentos abaixo.'; }
-  }
-  select.addEventListener('change', () => { titleInput.value = select.options[select.selectedIndex]?.textContent?.split(' — ')[0] || 'Banco de talentos'; });
-  fetch(`${api}?action=csrf`, { headers: { Accept: 'application/json' } })
-    .then(response => response.ok ? response.json() : Promise.reject(new Error('csrf')))
-    .then((result: ApplyResponse) => { csrfToken = result.csrf || ''; })
-    .catch(() => { csrfToken = ''; });
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const file = getElement<HTMLInputElement>('#curriculo').files?.[0];
-    if (file && file.size > 5 * 1024 * 1024) { formStatus.className = 'form-status full error'; formStatus.textContent = 'O currículo deve ter no máximo 5 MB.'; trackEvent('application_error', { vacancy_id: select.value, vacancy_title: titleInput.value, error_reason: 'file_too_large' }); return; }
-    const button = getElement<HTMLButtonElement>('button[type="submit"]', form);
-    button.disabled = true;
-    button.textContent = 'Enviando...';
-    formStatus.className = 'form-status full';
-    formStatus.textContent = 'Enviando seu currículo com segurança...';
-    try {
-      if (!csrfToken) {
-        const csrfResponse = await fetch(`${api}?action=csrf`);
-        if (!csrfResponse.ok) throw new Error('O formulário não está disponível no momento. Tente novamente mais tarde.');
-        csrfToken = ((await csrfResponse.json()) as ApplyResponse).csrf || '';
-      }
-      const response = await fetch(`${api}?action=apply`, { method: 'POST', headers: { 'X-CSRF-Token': csrfToken }, body: new FormData(form) });
-      const result = await response.json().catch(() => ({})) as ApplyResponse;
-      if (!response.ok) throw new Error(result.error || 'Não foi possível concluir o envio.');
-      trackEvent('application_submit', { vacancy_id: select.value, vacancy_title: titleInput.value, protocol: result.protocol || '' });
-      form.reset(); titleInput.value = 'Banco de talentos'; formStatus.className = 'form-status full success'; formStatus.textContent = `Candidatura recebida. Guarde seu protocolo: ${result.protocol}`;
-    } catch (error) {
-      formStatus.className = 'form-status full error';
-      formStatus.textContent = error instanceof Error ? error.message : 'Não foi possível concluir o envio. Tente novamente.';
-      trackEvent('application_error', { vacancy_id: select.value, vacancy_title: titleInput.value, error_reason: error instanceof Error ? error.message : 'unknown' });
-    }
-    finally { button.disabled = false; button.textContent = 'Enviar candidatura'; }
-  });
-  loadJobs();
-</script>

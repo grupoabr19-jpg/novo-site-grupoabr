@@ -38,7 +38,7 @@ const mapaVendas = {"totalToneladas":null,"toneladasPorUF":{"MG":null,"SP":null,
 </footer>
 </div>
 
-<script>
+<script is:inline>
 'use strict';
 const root=document.querySelector('.empresa-mapa-integrado');
 const $=id=>root?.querySelector(`#${id}`), data=JSON.parse($('vendas').textContent);
@@ -77,7 +77,7 @@ for(const [uf,d] of Object.entries(contours)){
  svg('path',{d,'fill-rule':'evenodd'},$('under'));
  pieces[uf]=svg('path',{d,class:'geog '+(on?'active':'rest')},$('states'));
  if(!on)continue;
- const [name,x,y,top,px,py]=places[uf];
+ const [name,x,y,,px,py]=places[uf];
  const g=svg('g',{},$('letters'));labels[uf]=g;
  if(px){
   svg('path',{d:'M'+px+' '+py+' L'+(x-53)+' '+y+' H'+(x-23),class:'wire'},g);
@@ -96,7 +96,7 @@ function show(uf){
  for(const id of ['nameUF','localTotal','localUnit'])$(id).textContent='';
  for(const key in labels){labels[key].style.visibility='';pieces[key].style.fill=''}
  if(!uf)return;
- const [name,x,y,top,px,py]=places[uf];
+ const [name,x,y,,px,py]=places[uf];
  const hot=svg('g',{class:'hot'},$('lift'));
  svg('path',{d:contours[uf]},hot);pieces[uf].style.fill='#8495b1';
  if(!px){labels[uf].style.visibility='hidden';svg('text',{x,y,class:'sigla'},hot).textContent=uf}
