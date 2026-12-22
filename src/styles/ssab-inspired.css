@@ -1821,6 +1821,8 @@ footer .footer-bottom { color: #bfcbe4; }
   background: #fff;
 }
 
+.article-card[hidden] { display: none; }
+
 .article-card-image {
   position: relative;
   display: grid;

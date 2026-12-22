@@ -10,15 +10,15 @@ const imageSlugs = new Set(blogImages);
   <header class="page-hero">
     <div class="container">
       <span class="eyebrow">Conteúdo técnico</span>
-      <h1 class="display">Informação que ajuda a escolher e cotar.</h1>
-      <p class="lead">100 leituras práticas sobre produtos, aplicações, mercado e preparação de pedidos.</p>
+      <h1 class="display">Informação confiável para escolher e cotar aço.</h1>
+      <p class="lead">100 conteúdos práticos sobre produtos, aplicações e mercado para apoiar suas decisões e preparar cada cotação.</p>
     </div>
   </header>
   <section class="section blog-index">
     <div class="container">
       <div class="filter-bar" aria-label="Filtrar artigos">
-        <button class="active" data-filter="todos">Todos</button>
-        {[...new Set(articles.map(article => article.category))].map(category => <button data-filter={category}>{category}</button>)}
+        <button class="active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        {[...new Set(articles.map(article => article.category))].map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
       </div>
       <div id="articles" class="articles-grid">
         {articles.map((article, index) => (
@@ -41,10 +41,17 @@ const imageSlugs = new Set(blogImages);
     </div>
   </section>
   <script>
-    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(button => button.addEventListener('click', () => {
-      document.querySelectorAll('[data-filter]').forEach(item => item.classList.remove('active'));
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-bar [data-filter]');
+    const articleCards = document.querySelectorAll<HTMLElement>('#articles [data-category]');
+
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      filterButtons.forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
       button.classList.add('active');
-      document.querySelectorAll<HTMLElement>('[data-category]').forEach(article => {
+      button.setAttribute('aria-pressed', 'true');
+      articleCards.forEach(article => {
         article.hidden = button.dataset.filter !== 'todos' && article.dataset.category !== button.dataset.filter;
       });
     }));
