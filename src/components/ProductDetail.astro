@@ -76,7 +76,7 @@ const productHref = (slug: string) => `/produtos/${productRouteSlug(slug)}/`;
         <ul>{product.benefits.map((item) => <li>{item}</li>)}</ul>
 
         <h2>Opções disponíveis</h2>
-        <div class="compare">{product.options.map((item) => <div><Icon name="check" size={18} /><p>{item}</p></div>)}</div>
+        <div class="compare product-options">{product.options.map((item) => <div><Icon name="check" size={18} /><p>{item}</p></div>)}</div>
 
         <h2>O que informar para cotar</h2>
         <p>Envie a denominação do produto, medidas, espessura ou modelo quando conhecidos, quantidade, acabamento e cidade de entrega. Se houver projeto ou lista de materiais, use-os como referência na conversa.</p>
@@ -100,6 +100,7 @@ const productHref = (slug: string) => `/produtos/${productRouteSlug(slug)}/`;
 </Base>
 
 <style>
+  .product-rest .product-options { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
   .product-drawer-span { grid-column: 1 / -1; min-width: 0; }
   .product-rest { grid-column: 1; }
 </style>
