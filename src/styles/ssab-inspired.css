@@ -1416,6 +1416,10 @@ body {
   background: var(--line);
 }
 
+.product-variants-inline {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .product-variant {
   padding: 26px;
   background: #fff;
@@ -1429,6 +1433,48 @@ body {
 .product-variant p,
 .product-variant ul {
   margin-block: 8px 0;
+}
+
+.product-technical-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.product-technical-table table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+
+.product-technical-table th,
+.product-technical-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.product-technical-table thead th {
+  background: var(--navy);
+  color: #fff;
+}
+
+.product-technical-table tbody th {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.product-technical-table tbody tr:nth-child(even) {
+  background: var(--soft);
+}
+
+.product-table-note,
+.product-table-source {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .88rem;
 }
 
 .product-spec-grid {

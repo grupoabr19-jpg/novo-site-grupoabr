@@ -5,6 +5,8 @@ export type Product = {
   description: string; sourceParagraphs?: string[]; applications: string[]; benefits: string[]; options: string[];
   quote: string; related: string[]; note?: string; image?: string; imageAlt?: string;
   sections?: { title: string; paragraphs: string[]; bullets?: string[] }[];
+  faqs?: { question: string; answer: string; quoteLink?: boolean }[];
+  technicalTable?: { title: string; headers: string[]; rows: string[][]; note?: string; sourceLabel?: string; sourceUrl?: string };
   alert?: { title: string; paragraphs: string[] };
 };
 
@@ -60,49 +62,115 @@ const originalProductContent: Record<string, Partial<Product>> = {
   },
   'bobininha-slitada': {
     image: '/images/products/legacy/bobininha-slitada.jpg',
-    imageAlt: 'Bobininhas de aço galvanizado e Galvalume armazenadas para transformação',
+    imageAlt: 'Bobininhas de aço galvanizado e galvalume armazenadas para transformação',
+    eyebrow: 'Bobina galvanizada e galvalume',
+    intro: 'Bobinas de aço galvanizado ou galvalume, cortadas sob medida para a fabricação de calhas, rufos, dutos e condutores.',
+    related: ['telhas'],
     sourceParagraphs: [
-      'A bobininha, também conhecida como rolinho calheiro, é uma bobina de aço galvanizado ou Galvalume para diferentes aplicações internas e externas. O revestimento de zinco ou alumínio-zinco contribui para a proteção do material e para o acabamento do projeto.',
-      'O Grupo ABR produz bobininhas galvanizadas e Galvalume sob medida, conforme a necessidade de cada aplicação.',
+      'A bobininha, também conhecida como rolinho calheiro, é uma bobina de aço galvanizado ou galvalume para diferentes aplicações internas e externas. O revestimento de zinco ou alumínio-zinco contribui para a proteção do material e para o acabamento do projeto.',
+      'O Grupo ABR produz bobininhas galvanizadas e galvalume sob medida, conforme a necessidade de cada aplicação.',
       'Utilizadas na fabricação de calhas, rufos, dutos e condutores, podem pesar até 150 kg e estão disponíveis em espessuras de 0,35 mm a 0,95 mm, conforme especificação e disponibilidade.'
     ]
   },
   'bobina-slitada': {
     image: '/images/products/legacy/bobina-slitada.png',
     imageAlt: 'Bobinas de aço utilizadas no processo de corte longitudinal',
+    description: 'Bobinas cortadas longitudinalmente em espessuras de 0,95 mm a 4,75 mm, conforme os limites atualizados da máquina.',
+    applications: ['Produção de tubos', 'Eletrocalhas', 'Leitos', 'Perfilados', 'Perfis e estruturas em aço', 'Móveis e peças', 'Autopeças e indústria metalúrgica'],
+    related: ['tubos-e-metalons', 'perfil-estrutural'],
+    note: 'Tolerâncias de corte, pesos mínimo e máximo dos rolos, paletização, embalagem, carga e descarga e diâmetros interno e externo devem ser confirmados com as equipes técnica e comercial para cada pedido.',
+    faqs: [
+      {
+        question: 'Quais informações técnicas devo confirmar para o rolo slitado?',
+        answer: 'Informe material, espessura e larguras de entrada e saída. Tolerância de corte, pesos mínimo e máximo, paletização, embalagem, carga e descarga e diâmetros interno e externo do rolo devem ser confirmados com as equipes técnica e comercial.',
+      },
+      {
+        question: 'Como pedir orçamento?',
+        answer: 'Envie as especificações do material, as medidas desejadas, a quantidade e a cidade de entrega.',
+        quoteLink: true,
+      },
+    ],
     sourceParagraphs: [
-      'Um processo contínuo de corte longitudinal (Slitter/Rolo), produzido em espessuras de 0,41 mm a 6,30 mm, em materiais laminados a frio, laminados a quente, galvanizados ou Galvalume.',
+      'Bobinas cortadas em processo contínuo longitudinal (Slitter/Rolo), em espessuras de 0,95 mm a 4,75 mm, conforme os limites atualizados da máquina. Disponíveis em aço laminado a frio, aço laminado a quente, aço galvanizado ou aço galvalume.',
       'Esta solução pode ser aplicada na indústria metalúrgica para a produção de tubos, perfis, estruturas em aço, móveis, peças e autopeças, entre outros.'
     ]
   },
   'chapas-de-aco': {
     image: '/images/products/legacy/chapas-de-aco.png',
     imageAlt: 'Medição de espessura em uma chapa de aço',
+    description: 'Chapas lisas ou xadrez cortadas transversalmente em espessuras de 0,41 mm a 12,50 mm e larguras de 1.000 mm a 1.500 mm. Blanks sob medida em espessuras de 0,95 mm a 4,75 mm e larguras de 350 mm a 1.500 mm.',
+    applications: ['Implementos rodoviários', 'Implementos agrícolas', 'Porta-paletes e armazenagem', 'Móveis', 'Construção civil', 'Máquinas e equipamentos', 'Prateleiras e gôndolas', 'Quadros e painéis', 'Portas, janelas e esquadrias'],
+    options: ['Chapas finas a frio', 'Chapas finas a quente', 'Chapas galvanizadas', 'Blanks sob medida'],
+    related: ['bobina-slitada', 'tubos-e-metalons', 'perfil-estrutural'],
+    note: 'Tolerâncias de corte, peso por palete, embalagem e condições de carga e descarga devem ser confirmados com as equipes técnica e comercial na cotação.',
+    faqs: [
+      {
+        question: 'Quais informações devo enviar para cotar chapas ou blanks?',
+        answer: 'Informe material e acabamento, espessura, largura e comprimento desejados, quantidade e cidade de entrega. Tolerâncias de corte, peso por palete, embalagem e condições de carga e descarga devem ser confirmados na cotação.',
+      },
+      {
+        question: 'Como pedir orçamento?',
+        answer: 'Envie as especificações do material, as medidas desejadas, a quantidade e a cidade de entrega.',
+        quoteLink: true,
+      },
+    ],
     sourceParagraphs: [
-      'Chapas produzidas por corte transversal, com espessuras de 0,41 mm a 51 mm, lisas ou xadrez, em materiais laminados a quente, laminados a frio, galvanizados e Galvalume. Podem ser cortadas sob medida, com larguras de 1.200 mm a 1.500 mm.',
-      'Blanks são chapas cortadas sob medida tanto na largura quanto no comprimento. Os cortes são produzidos em espessuras de 0,41 mm a 12,5 mm, em materiais laminados a quente, laminados a frio, galvanizados e Galvalume.'
+      'Chapas lisas ou xadrez produzidas por corte transversal em espessuras de 0,41 mm a 12,50 mm e larguras de 1.000 mm a 1.500 mm. Disponíveis em aço laminado a frio, aço laminado a quente, aço galvanizado ou aço galvalume.',
+      'Blanks são chapas cortadas sob medida na largura e no comprimento, em espessuras de 0,95 mm a 4,75 mm e larguras de 350 mm a 1.500 mm.'
     ],
     sections: [
-      { title:'Chapas finas a frio', paragraphs:['Produzidas pelo processo de corte transversal em espessuras de 0,35 mm a 12,50 mm, disponíveis em diversos comprimentos e larguras.'] },
-      { title:'Chapas finas a quente', paragraphs:['Obtidas pelo processo de laminação a quente e utilizadas em aplicações estruturais.'] },
-      { title:'Chapas zincadas', paragraphs:['Também conhecidas como chapas galvanizadas, possuem revestimento à base de zinco, que amplia a durabilidade e a resistência superficial. São fornecidas em larguras e comprimentos padrão.'] },
-      { title:'Chapas grossas', paragraphs:['Produtos destinados a uma ampla variedade de aplicações industriais e à construção civil, conforme espessura, acabamento e especificação do projeto.'] }
+      { title:'Chapas finas a frio', paragraphs:['Produzidas pelo processo de corte transversal em espessuras de 0,41 mm a 1,90 mm.'] },
+      { title:'Chapas finas a quente', paragraphs:['Obtidas pelo processo de laminação a quente, em espessuras de 1,50 mm a 12,50 mm.'] },
+      { title:'Chapas galvanizadas', paragraphs:['Chapas com revestimento de zinco, disponíveis em espessuras de 0,43 mm a 2,70 mm.'] },
+      { title:'Blanks sob medida', paragraphs:['Cortados na largura e no comprimento especificados, em espessuras de 0,95 mm a 4,75 mm e larguras de 350 mm a 1.500 mm.'] }
     ]
   },
   laminados: {
     image: '/images/products/legacy/laminados.png',
     imageAlt: 'Cantoneiras de aço laminado empilhadas',
+    applications: ['Máquinas e Equipamentos', 'Estruturas metálicas', 'Móveis', 'Implementos rodoviários'],
+    faqs: [
+      {
+        question: 'Como escolher a melhor solução?',
+        answer: 'Avalie junto ao seu serralheiro, estruturista ou construtor quais medidas, em milímetros ou polegadas, se adequam à sua necessidade, bem como o quantitativo de peças necessário para atendê-la.',
+      },
+      {
+        question: 'O produto é vendido com instalação?',
+        answer: 'Não. O Grupo ABR fornece soluções em aço para seus parceiros comerciais. A instalação do produto final na obra fica a cargo do serralheiro ou do profissional responsável.',
+      },
+      {
+        question: 'Como pedir orçamento?',
+        answer: 'Envie as especificações do material, as medidas desejadas, a quantidade e a cidade de entrega.',
+        quoteLink: true,
+      },
+    ],
     sourceParagraphs: [
       'Os laminados são amplamente utilizados na construção civil e na indústria de transformação por sua resistência, durabilidade e versatilidade.',
-      'Na construção civil, destacam-se em estruturas metálicas, coberturas, revestimentos e pisos industriais, em obras como edifícios, galpões e pontes. Na indústria de transformação, são aplicados em máquinas, veículos, embalagens e no setor naval.',
-      'Os laminados do Grupo ABR passam por um processo de compactação para melhorar qualidade, acabamento e outras propriedades, com formatos de aço específicos para diferentes necessidades.'
+      'Na construção civil, destacam-se em estruturas metálicas, coberturas e pisos industriais, em edifícios e galpões. Na indústria de transformação, são aplicados em máquinas, veículos, embalagens e no setor naval.'
     ],
     sections: [
       { title:'Barra chata', paragraphs:['Com superfícies lisas e sem cantos vivos, é versátil e pode ser utilizada na indústria mecânica, em grades, portões, esquadrias e máquinas. Fornecida em barras de 6.000 mm.'] },
       { title:'Barra quadrada', paragraphs:['Tem comprimento definido, reduzindo perdas de material. É utilizada em implementos agrícolas, indústria mecânica e produtos da construção civil.'] },
       { title:'Barra redonda', paragraphs:['Possui variedade de bitolas, facilitando ajustes e encaixes. É empregada na fabricação de eixos, ferramentas, máquinas e peças forjadas.'] },
-      { title:'Cantoneira', paragraphs:['Fornecida em barras de 6.000 mm.'] },
-    ]
+      { title:'Cantoneira de abas iguais', paragraphs:['Possui seção em L com abas da mesma largura e pode ser aplicada em estruturas metálicas, suportes, grades, portões e projetos de serralheria e construção civil. Fornecida em barras de 6.000 mm, conforme bitola e disponibilidade.'] },
+    ],
+    technicalTable: {
+      title: 'Cantoneiras de abas iguais — peso teórico',
+      headers: ['Bitola', 'Peso teórico (kg/m)'],
+      rows: [
+        ['1/8 x 1/2"', '0,55'], ['1/8 x 5/8"', '0,71'], ['1/8 x 3/4"', '0,87'], ['1/8 x 7/8"', '1,04'], ['1/8 x 1"', '1,19'], ['1/8 x 1 1/4"', '1,50'], ['1/8 x 1 1/2"', '1,83'], ['1/8 x 1 3/4"', '2,14'], ['1/8 x 2"', '2,46'],
+        ['3/16 x 1"', '1,73'], ['3/16 x 1 1/4"', '2,20'], ['3/16 x 1 1/2"', '2,68'], ['3/16 x 1 3/4"', '3,15'], ['3/16 x 2"', '3,63'], ['3/16 x 2 1/2"', '4,52'], ['3/16 x 3"', '5,52'],
+        ['1/4 x 1"', '2,29'], ['1/4 x 1 1/4"', '2,86'], ['1/4 x 1 1/2"', '3,48'], ['1/4 x 1 3/4"', '4,12'], ['1/4 x 2"', '4,75'], ['1/4 x 2 1/2"', '6,10'], ['1/4 x 3"', '7,30'], ['1/4 x 3 1/2"', '8,63'], ['1/4 x 4"', '9,81'],
+        ['5/16 x 2"', '5,83'], ['5/16 x 2 1/2"', '7,44'], ['5/16 x 3"', '9,07'], ['5/16 x 3 1/2"', '10,70'], ['5/16 x 4"', '12,19'],
+        ['3/8 x 2"', '6,99'], ['3/8 x 2 1/2"', '8,78'], ['3/8 x 3"', '10,72'], ['3/8 x 3 1/2"', '12,50'], ['3/8 x 4"', '14,58'], ['3/8 x 5"', '18,30'], ['3/8 x 6"', '22,20'],
+        ['1/2 x 3"', '13,90'], ['1/2 x 4"', '19,05'], ['1/2 x 5"', '24,10'], ['1/2 x 6"', '29,20'],
+        ['5/8 x 4"', '23,42'], ['5/8 x 5"', '29,80'], ['5/8 x 6"', '36,00'], ['5/8 x 8"', '48,78'],
+        ['3/4 x 5"', '35,10'], ['3/4 x 6"', '42,70'], ['3/4 x 8"', '57,80']
+      ],
+      note: 'Pesos teóricos de referência. Confirme bitola, norma, disponibilidade e especificação com a equipe comercial.',
+      sourceLabel: 'Aços Continente',
+      sourceUrl: 'http://www.acoscontinente.com.br/secao/9/cantoneira-abas-iguais'
+    }
   },
   malha: {
     image: '/images/products/legacy/malha.jpg',
@@ -115,16 +183,35 @@ const originalProductContent: Record<string, Partial<Product>> = {
   'perfil-estrutural': {
     image: '/images/products/legacy/perfil-estrutural.jpg',
     imageAlt: 'Perfis estruturais simples e enrijecidos',
+    applications: ['Estruturas metálicas', 'Instalações industriais', 'Construção civil'],
     sourceParagraphs: [
       'O Perfil Estrutural oferece rapidez, economia e segurança para o empreendimento.',
-      'É amplamente utilizado na construção civil, em empreendimentos industriais, comerciais ou residenciais, proporcionando acabamento superficial e planicidade adequados ao revestimento, alinhamento, cálculo e dimensionamento do projeto. Forma estruturas leves, regulares, amplas e de fácil execução.',
+      'É amplamente utilizado na construção civil, em empreendimentos residenciais, comerciais e industriais, proporcionando rapidez de instalação, previsibilidade de investimento e segurança estrutural.',
       'Está disponível em diversas espessuras e medidas, nas versões simples e enrijecida.'
     ],
     sections: [
-      { title:'Perfil simples', paragraphs:['Produto com seção transversal em forma de U, fabricado a partir de tiras de aço plano laminado a quente.'] },
-      { title:'Perfil de encaixe', paragraphs:['Fornecido em ampla variedade de bitolas, é utilizado em esquadrias, estruturas metálicas e instalações industriais.'] },
-      { title:'Perfil U enrijecido', paragraphs:['Produto amplamente utilizado na construção civil, com dimensões, tamanhos e ensaios de resistência adequados às aplicações do setor.'] }
-    ]
+      { title:'Perfil simples', paragraphs:['Também conhecido como viga U ou perfil U, tem ampla utilização em diferentes projetos. Os Perfis Simples do Grupo ABR são fabricados nas espessuras de 1,80 mm a 3,00 mm.'] },
+      { title:'Perfil enrijecido', paragraphs:['É utilizado em projetos que demandam maior resistência mecânica e capacidade de absorver cargas. Os Perfis Enrijecidos do Grupo ABR são fabricados nas espessuras de 1,80 mm a 3,00 mm.'] },
+      { title:'Perfil de encaixe', paragraphs:['Desenvolvido para ser utilizado junto ao Perfil Simples na fabricação de terças e tesouras, contribuindo para resistência e robustez do projeto. Os Perfis de Encaixe do Grupo ABR são fabricados nas espessuras de 1,80 mm a 3,00 mm.'] }
+    ],
+    technicalTable: {
+      title: 'Dimensões e peso dos perfis estruturais',
+      headers: ['Dimensão A x B x C (mm)', '2,00 mm', '2,25 mm', '2,65 mm', '3,00 mm', '4,75 mm'],
+      rows: [
+        ['50 x 25 x 10', '9,800', '10,801', '12,360', '13,560', '—'],
+        ['75 x 40 x 15', '16,300', '18,120', '20,970', '23,310', '—'],
+        ['100 x 40 x 17', '18,650', '20,770', '24,090', '26,850', '39,378'],
+        ['100 x 50 x 17', '20,540', '22,890', '26,590', '29,670', '43,850'],
+        ['127 x 50 x 17', '23,080', '25,750', '29,960', '33,490', '49,890'],
+        ['150 x 50 x 17', '25,250', '28,190', '32,830', '36,740', '55,036'],
+        ['150 x 60 x 20', '27,690', '30,940', '36,040', '40,412', '60,852'],
+        ['200 x 75 x 25', '36,170', '40,800', '47,300', '53,120', '80,988'],
+        ['250 x 75 x 25', '40,883', '45,781', '53,546', '60,196', '92,175'],
+        ['250 x 85 x 25', '42,768', '47,898', '56,040', '63,018', '96,649'],
+        ['300 x 85 x 25', '47,478', '53,202', '62,280', '70,086', '107,838']
+      ],
+      note: 'Peso por barra de 6 m, conforme tabela de referência enviada. Confirme a especificação e a disponibilidade na cotação.'
+    }
   },
   telhas: {
     image: '/images/works/telhas-metalicas-2.png',

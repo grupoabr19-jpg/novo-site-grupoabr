@@ -8,6 +8,22 @@ import { whatsappLink } from '../config';
 interface Props { product: Product }
 const { product } = Astro.props;
 const titleParts = product.title.match(/^(.*?)(\s*\([^()]+\))$/);
+const defaultFaqs = [
+  {
+    question: 'Como escolher o material?',
+    answer: 'A escolha parte da necessidade e da aplicação do material na sua obra. Avalie a durabilidade, a resistência, a vazão de água e a exposição às intempéries. Essas informações contribuem para definir o nível de revestimento e as dimensões adequadas ao seu projeto.'
+  },
+  {
+    question: 'O produto é vendido com instalação?',
+    answer: 'Não. O Grupo ABR fornece soluções em aço para seus parceiros comerciais. A instalação do produto final na obra fica a cargo do calheiro, serralheiro, construtora ou estruturista.'
+  },
+  {
+    question: 'Como pedir orçamento?',
+    answer: 'Entre em contato com um de nossos vendedores agora mesmo pelo link abaixo:',
+    quoteLink: true
+  }
+];
+const faqs = product.faqs ?? defaultFaqs;
 const wa = whatsappLink({
   interest: product.quote,
   page: `página ${product.title}`,
@@ -88,7 +104,7 @@ const relatedImage = (item: Product) => item.image
 
         {product.slug !== 'telhas' && product.sections?.length && <>
           <h2>Modelos e detalhes</h2>
-          <div class="product-variants">
+          <div class:list={['product-variants', { 'product-variants-inline': product.slug === 'perfil-estrutural' }]}>
             {product.sections.map((section) => <section class="product-variant">
               <h3>{section.title}</h3>
               {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -96,6 +112,24 @@ const relatedImage = (item: Product) => item.image
             </section>)}
           </div>
         </>}
+
+        {product.technicalTable && <section class="product-technical-table">
+          <h2>{product.technicalTable.title}</h2>
+          <div class="product-technical-table-scroll" tabindex="0" aria-label={`Tabela: ${product.technicalTable.title}`}>
+            <table>
+              <thead><tr>{product.technicalTable.headers.map((header) => <th scope="col">{header}</th>)}</tr></thead>
+              <tbody>
+                {product.technicalTable.rows.map((row) => <tr>
+                  {row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}
+                </tr>)}
+              </tbody>
+            </table>
+          </div>
+          {product.technicalTable.note && <p class="product-table-note">{product.technicalTable.note}</p>}
+          {product.technicalTable.sourceUrl && product.technicalTable.sourceLabel && <p class="product-table-source">
+            Fonte de referência: <a href={product.technicalTable.sourceUrl} target="_blank" rel="noopener noreferrer">{product.technicalTable.sourceLabel}</a>.
+          </p>}
+        </section>}
 
         <h2>O que informar para cotar</h2>
         <p>Envie a denominação do produto, medidas, espessura ou modelo quando conhecidos, quantidade, acabamento e cidade de entrega. Se houver projeto ou lista de materiais, use-os como referência na conversa.</p>
@@ -105,9 +139,11 @@ const relatedImage = (item: Product) => item.image
       <aside class="content product-faq-column">
         <h2>Perguntas frequentes</h2>
         <div class="faq">
-          <details><summary>Como escolher o material?</summary><p>A escolha parte da necessidade e da aplicação do material na sua obra. Avalie a durabilidade, a resistência, a vazão de água e a exposição às intempéries. Essas informações contribuem para definir o nível de revestimento e as dimensões adequadas ao seu projeto.</p></details>
-          <details><summary>O produto é vendido com instalação?</summary><p>Não. O Grupo ABR fornece soluções em aço para seus parceiros comerciais. A instalação do produto final na obra fica a cargo do calheiro, serralheiro, construtora ou estruturista.</p></details>
-          <details><summary>Como pedir orçamento?</summary><p>Entre em contato com um de nossos vendedores agora mesmo pelo link abaixo:</p><a class="button" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} brand /> Falar com um vendedor</a></details>
+          {faqs.map((faq) => <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+            {faq.quoteLink && <a class="button" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} brand /> Falar com um vendedor</a>}
+          </details>)}
         </div>
       </aside>
     </div>
