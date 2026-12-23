@@ -8,15 +8,15 @@ const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 const pageClass = `page-${Astro.url.pathname.replace(/^\//, '').replace(/\/$/, '').replace(/[^a-z0-9]+/gi, '-') || 'home'}`;
 const wa = whatsappLink({interest:'produtos e soluções em aço',page:Astro.url.pathname,position:'botão flutuante',code:'SITE-FLOAT-GERAL'});
 const whatsappDepartments = [
-  { name: 'Vendas', context: 'Produtos, preços e cotações', number: '5535997709232', code: 'SITE-FLOAT-VENDAS' },
-  { name: 'Pedidos', context: 'Acompanhamento de pedidos', number: '5535997709232', code: 'SITE-FLOAT-PEDIDOS' },
-  { name: 'Financeiro', context: 'Boletos, pagamentos e documentos', number: '5535997709232', code: 'SITE-FLOAT-FINANCEIRO' },
+  { name: 'Vendas', context: 'Produtos, preços e cotações', number: site.whatsappNumber, code: 'SITE-FLOAT-VENDAS' },
+  { name: 'Pedidos', context: 'Acompanhamento de pedidos', number: site.whatsappNumber, code: 'SITE-FLOAT-PEDIDOS' },
+  { name: 'Financeiro', context: 'Boletos, pagamentos e documentos', number: site.whatsappNumber, code: 'SITE-FLOAT-FINANCEIRO' },
   { name: 'Expedição', display: '(35) 99835-0162', number: '5535998350162', code: 'SITE-FLOAT-EXPEDICAO' },
   { name: 'Logística', display: '(35) 9700-0136', number: '553597000136', code: 'SITE-FLOAT-LOGISTICA' },
   { name: 'Compras', display: '(35) 9807-8686', number: '553598078686', code: 'SITE-FLOAT-COMPRAS' }
 ].map(department => ({
   ...department,
-  href: departmentWhatsappLink({ number: '5535997709232', department: department.code === 'SITE-FLOAT-EXPEDICAO' ? 'Elogios ou sugestão de melhorias' : department.code === 'SITE-FLOAT-LOGISTICA' ? 'Outros assuntos' : department.name, page: Astro.url.pathname, code: department.code })
+  href: departmentWhatsappLink({ number: site.whatsappNumber, department: department.code === 'SITE-FLOAT-EXPEDICAO' ? 'Elogios ou sugestão de melhorias' : department.code === 'SITE-FLOAT-LOGISTICA' ? 'Outros assuntos' : department.name, page: Astro.url.pathname, code: department.code })
 }));
 const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:site.name,url:site.domain,email:site.email,telephone:site.phoneDisplay,address:{'@type':'PostalAddress',streetAddress:'Rua João Simões de Carvalho, 201-A, Bloco B',addressLocality:'Cambuí',addressRegion:'MG',postalCode:site.postalCode,addressCountry:'BR'} };
 ---
@@ -99,7 +99,7 @@ const jsonLd = { '@context':'https://schema.org','@type':'Organization',name:sit
   </div></div>
 </header>
 <main id="conteudo"><slot /></main>
-<footer><div class="container footer-grid"><div><a class="brand inverse" href="/"><img src="/brand/grupo-abr-logo-branca.svg" alt="Grupo ABR — Seu parceiro de aço" width="150" height="87"></a><p>Força para construir. Agilidade para entregar. Parceria para crescer.</p></div><div><h2>Produtos</h2><a href="/produtos/telhas/">Telhas</a><a href="/produtos/bobina-slitada/">Slitter (Bobina Slitada)</a><a href="/produtos/bobinas/">Bobinas</a><a href="/produtos/laminados/">Laminados</a></div><div><h2>Grupo ABR</h2><a href="/empresa/">Empresa</a><a href="/blog/">Blog</a><a href="/downloads/">Downloads</a><a href="/trabalhe-conosco/">Trabalhe conosco</a><a href="/seja-um-parceiraco/">Seja um representante ABR</a><a href="/intranet/">Intranet</a></div><div><h2>Fale conosco</h2><a href={site.phoneHref}>{site.phoneDisplay}</a><a href={`mailto:${site.email}`}>{site.email}</a><p><strong>Matriz</strong><br>{site.address}<br>CEP {site.postalCode}</p><p><strong>Filial</strong><br>Rua Ana Torres, 460B – Parque Maira,<br>Pinheiral – RJ, CEP 27197-000</p></div></div><div class="container footer-bottom"><span>© {new Date().getFullYear()} Grupo ABR. Todos os direitos reservados.</span><span><a href="/politica-de-privacidade/">Privacidade</a> · <a href="/politica-de-cookies/">Cookies</a></span></div></footer>
+<footer><div class="container footer-grid"><div><a class="brand inverse" href="/"><img src="/brand/grupo-abr-logo-branca.svg" alt="Grupo ABR — Seu parceiro de aço" width="150" height="87"></a><p>Força para construir. Agilidade para entregar. Parceria para crescer.</p></div><div><h2>Produtos</h2><a href="/produtos/telhas/">Telhas</a><a href="/produtos/bobina-slitada/">Slitter (Bobina Slitada)</a><a href="/produtos/bobinas/">Bobinas</a><a href="/produtos/laminados/">Laminados</a></div><div><h2>Grupo ABR</h2><a href="/empresa/">Empresa</a><a href="/blog/">Blog</a><a href="/downloads/">Downloads</a><a href="/trabalhe-conosco/">Trabalhe conosco</a><a href="/seja-um-parceiraco/">Seja um representante ABR</a><a href="/intranet/">Intranet</a></div><div><h2>Fale conosco</h2><a href={site.phoneHref}>{site.phoneDisplay}</a><a href={`mailto:${site.email}`}>{site.email}</a><p><strong>Matriz</strong><br>{site.address}<br>CEP {site.postalCode}</p><p><strong>Filial</strong><br>{site.branchAddress}<br>CEP {site.branchPostalCode}</p></div></div><div class="container footer-bottom"><span>© {new Date().getFullYear()} Grupo ABR. Todos os direitos reservados.</span><span><a href="/politica-de-privacidade/">Privacidade</a> · <a href="/politica-de-cookies/">Cookies</a></span></div></footer>
 <div class="whatsapp-widget" data-whatsapp-widget>
   <div class="whatsapp-departments" id="whatsapp-departments" aria-hidden="true">
     <div class="whatsapp-departments-heading">

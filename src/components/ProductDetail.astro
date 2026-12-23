@@ -7,6 +7,7 @@ import { whatsappLink } from '../config';
 
 interface Props { product: Product }
 const { product } = Astro.props;
+const titleParts = product.title.match(/^(.*?)(\s*\([^()]+\))$/);
 const wa = whatsappLink({
   interest: product.quote,
   page: `página ${product.title}`,
@@ -15,6 +16,18 @@ const wa = whatsappLink({
 });
 const related = products.filter((item) => product.related.includes(item.slug));
 const productHref = (slug: string) => `/produtos/${productRouteSlug(slug)}/`;
+const relatedImageFallbacks: Record<string, { src: string; alt: string }> = {
+  'telhas-sanduiche-eps': { src: '/images/products/pilha-telhas-pir.png', alt: 'Telhas termoacústicas empilhadas' },
+  'telhas-metalicas-trapezoidais': { src: '/images/products/telhas/telha-trapezoidal.jpg', alt: 'Telhas metálicas trapezoidais' },
+  'telhas-onduladas': { src: '/images/products/telhas/telha-ondulada.jpg', alt: 'Telhas metálicas onduladas' },
+  'telhas-translucidas-leitosas': { src: '/images/products/telhas/telha-translucida.jpg', alt: 'Telhas translúcidas para cobertura' },
+  'telhas-termoacusticas-tipo-forro': { src: '/images/products/telhas/telha-forro.jpg', alt: 'Telha termoacústica com acabamento tipo forro' },
+  bobinas: { src: '/images/products/legacy/bobina-slitada.png', alt: 'Bobina de aço para processos industriais' },
+  'slitamento-e-corte': { src: '/images/products/legacy/bobina-slitada.png', alt: 'Bobina de aço em processo de transformação' }
+};
+const relatedImage = (item: Product) => item.image
+  ? { src: item.image, alt: item.imageAlt ?? `Imagem de ${item.title}` }
+  : relatedImageFallbacks[item.slug] ?? { src: '/images/products/legacy/bobina-slitada.png', alt: `Imagem de ${item.title}` };
 ---
 
 <Base title={product.title} description={product.intro}>
@@ -23,7 +36,11 @@ const productHref = (slug: string) => `/produtos/${productRouteSlug(slug)}/`;
       <div>
         <div class="breadcrumbs"><a href="/">Início</a> / <a href="/produtos/">Produtos</a> / {product.title}</div>
         <span class="eyebrow">{product.eyebrow}</span>
-        <h1 class="display">{product.title}</h1>
+        <h1 class="display">
+          {titleParts
+            ? <>{titleParts[1]} <span class="product-title-qualifier">{titleParts[2].trim()}</span></>
+            : product.title}
+        </h1>
         <p class="lead">{product.intro}</p>
       </div>
       {product.image && <figure class="product-hero-photo"><img src={product.image} alt={product.imageAlt} width="800" height="600" loading="eager" fetchpriority="high" /></figure>}
@@ -40,18 +57,6 @@ const productHref = (slug: string) => `/produtos/${productRouteSlug(slug)}/`;
           <strong>{product.alert.title}</strong>
           {product.alert.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         </aside>}
-
-        {product.slug !== 'telhas' && product.sections?.length && <>
-          <h2>Modelos e detalhes</h2>
-          <div class="product-variants">
-            {product.sections.map((section) => <section class="product-variant">
-              <h3>{section.title}</h3>
-              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-              {section.bullets?.length && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}
-            </section>)}
-          </div>
-        </>}
-
       </article>
 
       <aside>
@@ -66,9 +71,12 @@ const productHref = (slug: string) => `/produtos/${productRouteSlug(slug)}/`;
       </aside>
 
       {product.slug === 'telhas' && <div class="product-drawer-span"><TelhasDrawer /></div>}
+    </div>
+  </section>
 
-      <article class="content product-rest">
-
+  <section class="section soft product-specs">
+    <div class="container product-spec-grid">
+      <article class="content product-spec-column">
         <h2>Aplicações</h2>
         <div class="chips">{product.applications.map((item) => <span class="chip">{item}</span>)}</div>
 
@@ -78,29 +86,59 @@ const productHref = (slug: string) => `/produtos/${productRouteSlug(slug)}/`;
         <h2>Opções disponíveis</h2>
         <div class="compare product-options">{product.options.map((item) => <div><Icon name="check" size={18} /><p>{item}</p></div>)}</div>
 
+        {product.slug !== 'telhas' && product.sections?.length && <>
+          <h2>Modelos e detalhes</h2>
+          <div class="product-variants">
+            {product.sections.map((section) => <section class="product-variant">
+              <h3>{section.title}</h3>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {section.bullets?.length && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}
+            </section>)}
+          </div>
+        </>}
+
         <h2>O que informar para cotar</h2>
         <p>Envie a denominação do produto, medidas, espessura ou modelo quando conhecidos, quantidade, acabamento e cidade de entrega. Se houver projeto ou lista de materiais, use-os como referência na conversa.</p>
         {product.note && <p class="notice">{product.note}</p>}
+      </article>
 
+      <aside class="content product-faq-column">
         <h2>Perguntas frequentes</h2>
         <div class="faq">
           <details><summary>Como escolher a configuração?</summary><p>A escolha parte da aplicação e do projeto. Reúna medidas, carregamentos ou desempenho esperado e confirme as opções disponíveis com o atendimento.</p></details>
           <details><summary>O produto é vendido com instalação?</summary><p>Esta página apresenta o fornecimento do material. Escopo, logística e serviços devem ser confirmados na proposta comercial.</p></details>
           <details><summary>Como pedir orçamento?</summary><p>Informe produto, medidas, quantidade e cidade de entrega. Quanto mais completa a lista, mais objetiva será a conferência.</p></details>
         </div>
-
-        {related.length > 0 && <>
-          <h2>Produtos relacionados</h2>
-          <div class="grid">{related.map((item) => <a class="family" href={productHref(item.slug)}><b>{item.family}</b><h3>{item.title}</h3><p>{item.intro}</p><span class="link-with-icon">Conhecer <Icon name="arrow-right" size={17} /></span></a>)}</div>
-        </>}
-      </article>
-
+      </aside>
     </div>
   </section>
+
+  {related.length > 0 && <section class="section product-related-section">
+    <div class="container">
+      <div class="product-related-heading">
+        <span class="eyebrow">Continue explorando</span>
+        <h2 class="title">Produtos relacionados</h2>
+      </div>
+      <div class="product-related-grid">
+        {related.map((item) => {
+          const image = relatedImage(item);
+          return <a class="product-related-card" href={productHref(item.slug)}>
+            <figure class="product-related-image"><img src={image.src} alt={image.alt} loading="lazy" decoding="async" /></figure>
+            <div class="product-related-content">
+              <b>{item.family}</b>
+              <h3>{item.title}</h3>
+              <p>{item.intro}</p>
+              <span class="product-related-link">Conhecer <Icon name="arrow-right" size={17} /></span>
+            </div>
+          </a>;
+        })}
+      </div>
+    </div>
+  </section>}
 </Base>
 
 <style>
-  .product-rest .product-options { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+  .product-options { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+  .product-title-qualifier { display: block; margin-top: .12em; font-size: .55em; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; }
   .product-drawer-span { grid-column: 1 / -1; min-width: 0; }
-  .product-rest { grid-column: 1; }
 </style>

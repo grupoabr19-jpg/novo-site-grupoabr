@@ -3,9 +3,22 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site, whatsappLink } from '../config';
 
-const mapsQuery = 'Rua João Simões de Carvalho 201-A Bloco B Cambuí MG';
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
-const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapsQuery)}&output=embed`;
+const locations = [
+  {
+    unit: 'Matriz',
+    city: 'Cambuí',
+    address: site.address,
+    postalCode: site.postalCode,
+    query: `${site.address}, CEP ${site.postalCode}`
+  },
+  {
+    unit: 'Filial',
+    city: 'Pinheiral',
+    address: site.branchAddress,
+    postalCode: site.branchPostalCode,
+    query: `${site.branchAddress}, CEP ${site.branchPostalCode}`
+  }
+];
 ---
 
 <Base title="Contato" description="Fale com o Grupo ABR por WhatsApp, telefone ou e-mail.">
@@ -42,21 +55,25 @@ const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapsQue
 
   <section class="section soft contact-location">
     <div class="container contact-location-grid">
-      <div class="contact-address">
-        <span class="eyebrow">Matriz — Cambuí</span>
-        <h2>{site.address}</h2>
-        <p>CEP {site.postalCode}. O endereço da unidade de Pinheiral será publicado separadamente após confirmação.</p>
-        <a class="button outline" href={mapsUrl} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" size={18} /> Abrir rota no Google Maps</a>
-      </div>
-      <div class="contact-map">
-        <iframe
-          src={mapsEmbedUrl}
-          title="Localização da matriz do Grupo ABR em Cambuí"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
+      {locations.map((location) => (
+        <article class="contact-location-card">
+          <div class="contact-address">
+            <span class="eyebrow">{location.unit} — {location.city}</span>
+            <h2>{location.address}</h2>
+            <p>CEP {location.postalCode}</p>
+            <a class="button outline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.query)}`} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" size={18} /> Abrir rota no Google Maps</a>
+          </div>
+          <div class="contact-map">
+            <iframe
+              src={`https://www.google.com/maps?q=${encodeURIComponent(location.query)}&output=embed`}
+              title={`Localização da ${location.unit.toLowerCase()} do Grupo ABR em ${location.city}`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 </Base>
